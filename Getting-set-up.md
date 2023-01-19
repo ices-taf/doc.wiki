@@ -23,13 +23,6 @@ install this by running the line:
 install.packages("icesTAF")
 ```
 
-However, to run the code in this wiki, you need the development version,
-which can be found here:
-
-``` r
-install.packages("icesTAF", repos = "https://ices-tools-prod.r-universe.dev")
-```
-
 ## Additional software to install
 
 If you wish to also use GitHub to version control your code, then you
