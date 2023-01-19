@@ -15,6 +15,11 @@ The easiest way to set up your system is to install:
 * R: [cran.r-project.org/](https://cran.r-project.org/)
 * Rstudio: [www.rstudio.com/products/rstudio/download](https://www.rstudio.com/products/rstudio/download/#download)
 
+It is highly recommended to have a recent version of R (less than a year out of date), ideally at 
+least R 2.4.0.  And also to have a recent version of R Studio installed. This is because GitHub, for example,
+has made changes to how it authenticates with applications and only the newer versions of R studio are set up
+to deal with this.
+
 ## R packages to install
 
 Once you have installed R (and RStudio) you can begin to install some R packages.  For TAF to work
@@ -34,9 +39,21 @@ install.packages("stockassessment", repo = "https://fishfollower.r-universe.dev"
 
 If you wish to also use GitHub to version control your code, then you also need to install:
 
-* Git: [https://git-scm.com/downloads](https://git-scm.com/downloads)
+* Git: [git-scm.com/downloads](https://git-scm.com/downloads)
 
 And finally if you are using Windows, and you wish to install some special R packages from GitHub
 you will need to install:
 
 * Rtools: [cran.r-project.org/bin/windows/Rtools](https://cran.r-project.org/bin/windows/Rtools/)
+
+## Some additional guidance
+
+Help pages for setting up Git with RStudio can be found here: 
+- [using-git-and-github-with-r-rstudio](https://sites.northwestern.edu/researchcomputing/resources/using-git-and-github-with-r-rstudio)
+
+It is beneficial to have a GitHub account if you want to version control your work. If you wish
+to interact with ICES working group GitHub repositories and TAF repositories it is a requirement
+to have a GitHub account:
+
+- To create a GitHub account see [github.com](https://github.com) 
+- for ICES people please connect your GitHub account with your ICES username here: [taf.ices.dk/github](https://taf.ices.dk/github)
