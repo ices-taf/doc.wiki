@@ -60,6 +60,9 @@ to update them by running:
 update.packages(checkBuilt = TRUE, ask = FALSE)
 ```
 
+if asked, you can safely say `no` to installing from source packages
+which need compilation.
+
 Help pages for setting up Git with RStudio can be found here: -
 [using-git-and-github-with-r-rstudio](https://sites.northwestern.edu/researchcomputing/resources/using-git-and-github-with-r-rstudio)
 
