@@ -53,6 +53,13 @@ special R packages from GitHub you will need to install:
 
 ## Some additional guidance
 
+If you have not updated your R packages in a while, it may be advisable
+to update them by running:
+
+``` r
+update.packages(checkBuilt = TRUE, ask = FALSE)
+```
+
 Help pages for setting up Git with RStudio can be found here: -
 [using-git-and-github-with-r-rstudio](https://sites.northwestern.edu/researchcomputing/resources/using-git-and-github-with-r-rstudio)
 
