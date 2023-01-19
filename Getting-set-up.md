@@ -25,6 +25,14 @@ install.packages("icesTAF")
 
 ## Additional software to install
 
+The `stockassessment` R package which is used to run SAM stock
+assessments in ICES is used in this wiki. The easiest way to install
+this package is by running the following in R:
+
+``` r
+install.packages("stockassessment", repo = "https://fishfollower.r-universe.dev")
+```
+
 If you wish to also use GitHub to version control your code, then you
 also need to install:
 
