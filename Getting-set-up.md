@@ -4,6 +4,7 @@
   - [Software to install](#software-to-install)
   - [R packages to install](#r-packages-to-install)
   - [Additional software to install](#additional-software-to-install)
+  - [Some additional guidance](#some-additional-guidance)
 
 ## Software to install
 
