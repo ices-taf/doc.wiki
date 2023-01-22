@@ -77,7 +77,7 @@ deps(run_dir)
 ```
 
 and the following function installs all of those packages that you do not have installed
-```{r}
+```r
 install.deps()
 ```
 
