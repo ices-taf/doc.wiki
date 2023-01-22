@@ -55,8 +55,9 @@ run_dir <- download.analysis("ices-taf/2019_san.sa.6", dir = ".")
 which results in the following files and directories:
 
 ``` r
+                                                     
  .                                                   
-  °--2019_san.sa.6-20230122-140732                   
+  °--2019_san.sa.6-20230122-191414                   
       ¦--bootstrap                                   
       ¦   ¦--DATA.bib                                
       ¦   °--initial                                 
@@ -100,7 +101,7 @@ and the following function installs all of those packages that you do
 not have installed
 
 ``` r
-install.deps()
+install.deps(run_dir)
 ```
 
 ### 2\. run the data and software boot procedure: `taf.bootstrap()`
@@ -115,15 +116,15 @@ oldwd <- setwd(run_dir)
 taf.bootstrap()
 ```
 
-    ## [14:07:34] Boot procedure running...
+    ## [19:14:19] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [14:07:34] * reportTemplate.docx
+    ## [19:14:19] * reportTemplate.docx
 
-    ## [14:07:35] * sandeel_assessment_1982_2018.csv
+    ## [19:14:20] * sandeel_assessment_1982_2018.csv
 
-    ## [14:07:35] Boot procedure done
+    ## [19:14:20] Boot procedure done
 
 ``` r
 setwd(oldwd)
@@ -133,13 +134,14 @@ which gathers data and software specified in the `DATA.bib` and
 `SOFTWARE.bib` files, and results in the following
 
 ``` r
+                                                     
  .                                                   
-  °--2019_san.sa.6-20230122-140732                   
+  °--2019_san.sa.6-20230122-191414                   
       ¦--bootstrap                                   
-      ¦   ¦--DATA.bib                                
       ¦   ¦--data                                    
       ¦   ¦   ¦--reportTemplate.docx                 
       ¦   ¦   °--sandeel_assessment_1982_2018.csv    
+      ¦   ¦--DATA.bib                                
       ¦   °--initial                                 
       ¦       °--data                                
       ¦           °--sandeel_assessment_1982_2018.csv
@@ -166,56 +168,56 @@ oldwd <- setwd(run_dir)
 sourceAll()
 ```
 
-    ##   |                                                                                                                                           |                                                                                                                                   |   0%  |                                                                                                                                           |.........                                                                                                                          |   7%
+    ##   |                                                                                                                                                         |                                                                                                                                                 |   0%  |                                                                                                                                                         |..........                                                                                                                                       |   7%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                                                                           |...................                                                                                                                |  14%
+    ##   |                                                                                                                                                         |.....................                                                                                                                            |  14%
     ## label: libraries (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                                                                           |............................                                                                                                       |  21%
+    ##   |                                                                                                                                                         |...............................                                                                                                                  |  21%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                                                                           |.....................................                                                                                              |  29%
+    ##   |                                                                                                                                                         |.........................................                                                                                                        |  29%
     ## label: chunk_setup (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                                                                           |...............................................                                                                                    |  36%
+    ##   |                                                                                                                                                         |....................................................                                                                                             |  36%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                                                                           |........................................................                                                                           |  43%
+    ##   |                                                                                                                                                         |..............................................................                                                                                   |  43%
     ## label: pander_settings (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                                                                           |..................................................................                                                                 |  50%
+    ##   |                                                                                                                                                         |........................................................................                                                                         |  50%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                                                                           |...........................................................................                                                        |  57%
+    ##   |                                                                                                                                                         |...................................................................................                                                              |  57%
     ## label: caption_counters (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                                                                           |....................................................................................                                               |  64%
+    ##   |                                                                                                                                                         |.............................................................................................                                                    |  64%
     ##    inline R code fragments
     ## 
-    ##   |                                                                                                                                           |..............................................................................................                                     |  71%
+    ##   |                                                                                                                                                         |........................................................................................................                                         |  71%
     ## label: catch_table
-    ##   |                                                                                                                                           |.......................................................................................................                            |  79%
+    ##   |                                                                                                                                                         |..................................................................................................................                               |  79%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                                                                           |................................................................................................................                   |  86%
+    ##   |                                                                                                                                                         |............................................................................................................................                     |  86%
     ## label: catch_plot (with options) 
     ## List of 2
     ##  $ fig.cap : symbol cap_in
     ##  $ fig.path: chr "report/summary.png"
     ## 
-    ##   |                                                                                                                                           |..........................................................................................................................         |  93%
+    ##   |                                                                                                                                                         |.......................................................................................................................................          |  93%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                                                                           |...................................................................................................................................| 100%
+    ##   |                                                                                                                                                         |.................................................................................................................................................| 100%
     ## label: catch_plot2 (with options) 
     ## List of 2
     ##  $ fig.cap : symbol cap_in
@@ -231,26 +233,25 @@ setwd(oldwd)
 and gives us the complete output from the TAF analyses.
 
 ``` r
+                                                     
  .                                                   
-  °--2019_san.sa.6-20230122-140732                   
+  °--2019_san.sa.6-20230122-191414                   
       ¦--bootstrap                                   
-      ¦   ¦--DATA.bib                                
       ¦   ¦--data                                    
       ¦   ¦   ¦--reportTemplate.docx                 
       ¦   ¦   °--sandeel_assessment_1982_2018.csv    
+      ¦   ¦--DATA.bib                                
       ¦   °--initial                                 
       ¦       °--data                                
       ¦           °--sandeel_assessment_1982_2018.csv
-      ¦--data.R                                      
       ¦--data                                        
       ¦   °--summary_catch.csv                       
-      ¦--output.R                                    
+      ¦--data.R                                      
       ¦--output                                      
       ¦   ¦--sag_fishdata.csv                        
       ¦   ¦--sag_info.csv                            
       ¦   °--sag_upload.xml                          
-      ¦--report.R                                    
-      ¦--report.Rmd                                  
+      ¦--output.R                                    
       ¦--report                                      
       ¦   ¦--catches_by_halfyear_bar.png             
       ¦   ¦--catches_by_halfyear_stack.png           
@@ -258,6 +259,8 @@ and gives us the complete output from the TAF analyses.
       ¦   ¦--summary_catch.csv                       
       ¦   ¦--summary_catch.html                      
       ¦   °--summary_catch.png                       
+      ¦--report.R                                    
+      ¦--report.Rmd                                  
       ¦--report_doc.R                                
       ¦--report_plots.R                              
       ¦--report_tables.R                             

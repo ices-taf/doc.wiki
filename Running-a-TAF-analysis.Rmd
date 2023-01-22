@@ -56,8 +56,7 @@ run_dir <- download.analysis("ices-taf/2019_san.sa.6", dir = ".")
 which results in the following files and directories:
 ```{r taf-skeleton-output, results='asis', echo=FALSE}
 # get skeleton path structure
-paths <- dir(run_dir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(run_dir)
 ```
 
 ## Running the code
@@ -81,7 +80,7 @@ deps(run_dir)
 
 and the following function installs all of those packages that you do not have installed
 ```r
-install.deps()
+install.deps(run_dir)
 ```
 
 ### 2. run the data and software boot procedure: `taf.bootstrap()`
@@ -98,8 +97,7 @@ setwd(oldwd)
 which gathers data and software specified in the `DATA.bib` and `SOFTWARE.bib` files, and
 results in the following
 ```{r taf-bootstrap-output, results='asis', echo=FALSE}
-paths <- dir(run_dir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(run_dir)
 ```
 
 notice that there is a new folder `bootstrap/data` which contains files that can now be used
@@ -117,8 +115,7 @@ setwd(oldwd)
 
 and gives us the complete output from the TAF analyses.
 ```{r taf-sourceall-output, results='asis', echo=FALSE}
-paths <- dir(run_dir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(run_dir)
 ```
 
 ## Rounding up

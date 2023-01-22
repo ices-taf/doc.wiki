@@ -17,7 +17,8 @@ This page was based on using the `icesTAF` package version `4.1.0` dated
 We will start with an empty repository
 
 ``` r
- cod.27.47d20    
+                 
+ test_datasets   
   ¦--bootstrap   
   ¦   °--initial 
   ¦       °--data
@@ -74,10 +75,13 @@ After you have created the script in the bootstrap folder called
 `icesareas.R` the directory structure should look like this:
 
 ``` r
- cod.27.47d20       
+                    
+ test_datasets      
   ¦--bootstrap      
   ¦   ¦--DATA.bib   
-  ¦   °--icesareas.R
+  ¦   ¦--icesareas.R
+  ¦   °--initial    
+  ¦       °--data   
   ¦--data.R         
   ¦--model.R        
   ¦--output.R       
@@ -94,9 +98,9 @@ taf.bootstrap()
 ```
 
 ``` r
- cod.27.47d20                                              
+                                                           
+ test_datasets                                             
   ¦--bootstrap                                             
-  ¦   ¦--DATA.bib                                          
   ¦   ¦--data                                              
   ¦   ¦   °--icesareas                                     
   ¦   ¦       ¦--DISCLAIMER_GIS.txt                        
@@ -108,7 +112,10 @@ taf.bootstrap()
   ¦   ¦       ¦--ICES_Areas_20160601_cut_dense_3857.shp    
   ¦   ¦       ¦--ICES_Areas_20160601_cut_dense_3857.shp.xml
   ¦   ¦       °--ICES_Areas_20160601_cut_dense_3857.shx    
-  ¦   °--icesareas.R                                       
+  ¦   ¦--DATA.bib                                          
+  ¦   ¦--icesareas.R                                       
+  ¦   °--initial                                           
+  ¦       °--data                                          
   ¦--data.R                                                
   ¦--model.R                                               
   ¦--output.R                                              
@@ -120,7 +127,8 @@ taf.bootstrap()
 We will start with an empty repository
 
 ``` r
- cod.27.47d20    
+                 
+ test_datasets   
   ¦--bootstrap   
   ¦   °--initial 
   ¦       °--data
@@ -165,9 +173,12 @@ function
 The directory structure should now look like this:
 
 ``` r
- cod.27.47d20    
+                 
+ test_datasets   
   ¦--bootstrap   
-  ¦   °--DATA.bib
+  ¦   ¦--DATA.bib
+  ¦   °--initial 
+  ¦       °--data
   ¦--data.R      
   ¦--model.R     
   ¦--output.R    
@@ -184,11 +195,14 @@ taf.bootstrap()
 ```
 
 ``` r
- cod.27.47d20                   
+                                
+ test_datasets                  
   ¦--bootstrap                  
+  ¦   ¦--data                   
+  ¦   ¦   °--reportTemplate.docx
   ¦   ¦--DATA.bib               
-  ¦   °--data                   
-  ¦       °--reportTemplate.docx
+  ¦   °--initial                
+  ¦       °--data               
   ¦--data.R                     
   ¦--model.R                    
   ¦--output.R                   

@@ -17,10 +17,10 @@ This page was based on using the `icesTAF` package version `4.1.0` dated
 
 The first step is asking the ICES secratariat to create a repository for
 your stock. In this example we will work with North Sea cod:
-cod.27.47d20 in 2019 - the repository name for the assessment will be
-cod.27.47d20. When a new repository is created on GitHub you should
-clone the repository to your own computer. From here we will assume you
-have cloned the repository.
+2019\_cod.27.47d20\_assessment in 2019 - the repository name for the
+assessment will be 2019\_cod.27.47d20\_assessment. When a new repository
+is created on GitHub you should clone the repository to your own
+computer. From here we will assume you have cloned the repository.
 
 ## Make skeleton
 
@@ -30,14 +30,15 @@ and file structure of the project. This is done using the function
 which creates the following structure in your working directory
 
 ``` r
- cod.27.47d20    
-  ¦--bootstrap   
-  ¦   °--initial 
-  ¦       °--data
-  ¦--data.R      
-  ¦--model.R     
-  ¦--output.R    
-  °--report.R    
+                             
+ 2019_cod.27.47d20_assessment
+  ¦--bootstrap               
+  ¦   °--initial             
+  ¦       °--data            
+  ¦--data.R                  
+  ¦--model.R                 
+  ¦--output.R                
+  °--report.R                
 ```
 
 ## Upload initial data
@@ -63,15 +64,16 @@ Simply copy the file in to the `bootstrap/initial/data` folder. The
 directory structure will now look like this:
 
 ``` r
- cod.27.47d20             
-  ¦--bootstrap            
-  ¦   °--initial          
-  ¦       °--data         
-  ¦           °--catch.csv
-  ¦--data.R               
-  ¦--model.R              
-  ¦--output.R             
-  °--report.R             
+                             
+ 2019_cod.27.47d20_assessment
+  ¦--bootstrap               
+  ¦   °--initial             
+  ¦       °--data            
+  ¦           °--catch.csv   
+  ¦--data.R                  
+  ¦--model.R                 
+  ¦--output.R                
+  °--report.R                
 ```
 
 ### Make data available to assessment
@@ -90,7 +92,7 @@ add a few fields:
 draft.data(
   originator = "WGNSSK",
   year = 2019,
-  title = "Catch data for cod.27.347d",
+  title = "Catch data for cod.27.47d20",
   period = "2015-2018"
 )
 ```
@@ -98,7 +100,7 @@ draft.data(
     ## @Misc{catch.csv,
     ##   originator = {WGNSSK},
     ##   year       = {2019},
-    ##   title      = {Catch data for cod.27.347d},
+    ##   title      = {Catch data for cod.27.47d20},
     ##   period     = {2015-2018},
     ##   access     = {Public},
     ##   source     = {file},
@@ -110,7 +112,7 @@ Then we write this to the `DATA.bib` file by specifying `file = TRUE`:
 draft.data(
   originator = "WGNSSK",
   year = 2019,
-  title = "Catch data for cod.27.347d",
+  title = "Catch data for cod.27.47d20",
   period = "2015-2018",
   file = TRUE
 )
@@ -120,16 +122,17 @@ Finally we run `taf.bootstrap()` to get the data into the
 `bootstrap/data` folder, leaving the directory tree looking like this:
 
 ``` r
- cod.27.47d20             
-  ¦--bootstrap            
-  ¦   ¦--DATA.bib         
-  ¦   ¦--data             
-  ¦   ¦   °--catch.csv    
-  ¦   °--initial          
-  ¦       °--data         
-  ¦           °--catch.csv
-  ¦--data.R               
-  ¦--model.R              
-  ¦--output.R             
-  °--report.R             
+                             
+ 2019_cod.27.47d20_assessment
+  ¦--bootstrap               
+  ¦   ¦--data                
+  ¦   ¦   °--catch.csv       
+  ¦   ¦--DATA.bib            
+  ¦   °--initial             
+  ¦       °--data            
+  ¦           °--catch.csv   
+  ¦--data.R                  
+  ¦--model.R                 
+  ¦--output.R                
+  °--report.R                
 ```

@@ -4,6 +4,7 @@ output: github_document
 
 ```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
 source("R/utilities.R")
+repoName <- "2019_cod.27.47d20_assessment"
 ```
 
 See also:
@@ -39,9 +40,7 @@ which creates the following structure in your working directory
 taf.skeleton(repoName, force = TRUE)
 
 # get skeleton path structure
-paths <- dir(repoName, full.names = TRUE, recursive = TRUE)
-paths <- c(paste0(repoName, "/bootstrap/initial/data/"), paths)
-printDir(paths)
+printDir(repoName)
 ```
 
 ## Upload initial data
@@ -76,7 +75,7 @@ cat(
   sep = "\n",
   file = paste0(repoName, "/bootstrap/initial/data/catch.csv")
 )
-printDir()
+printDir(repoName)
 ```
 
 ### Make data available to assessment
@@ -93,7 +92,7 @@ setwd(repoName)
 draft.data(
   originator = "WGNSSK",
   year = 2019,
-  title = "Catch data for cod.27.347d",
+  title = "Catch data for cod.27.47d20",
   period = "2015-2018"
 )
 setwd("..")
@@ -106,7 +105,7 @@ setwd(repoName)
 draft.data(
   originator = "WGNSSK",
   year = 2019,
-  title = "Catch data for cod.27.347d",
+  title = "Catch data for cod.27.47d20",
   period = "2015-2018",
   file = TRUE
 )
@@ -120,5 +119,10 @@ looking like this:
 setwd(repoName)
 taf.bootstrap()
 setwd("..")
-printDir()
+printDir(repoName)
+```
+
+
+```{r cleanup, echo = FALSE}
+unlink(repoName, recursive = TRUE)
 ```

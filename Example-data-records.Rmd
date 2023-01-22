@@ -4,6 +4,7 @@ output: github_document
 
 ```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
 source("R/utilities.R")
+repoName <- "test_datasets"
 ```
 
 See also:
@@ -28,9 +29,7 @@ We will start with an empty repository
 taf.skeleton(repoName, force = TRUE)
 
 # get skeleton path structure
-paths <- dir(repoName, full.names = TRUE, recursive = TRUE)
-paths <- c(paste0(repoName, "/bootstrap/initial/data/"), paths)
-printDir(paths)
+printDir(repoName)
 ```
 
 Consider the following script that downloads a zip file containing ESRI
@@ -89,7 +88,7 @@ the directory structure should look like this:
 setwd(repoName)
 cat(code, file = "bootstrap/icesareas.R", append = FALSE)
 setwd("..")
-printDir()
+printDir(repoName)
 ```
 
 Now we can run  `r taflink("taf.bootstrap")` to process the script to download the
@@ -99,13 +98,13 @@ process the zip file and now the directory structure will look like this
 setwd(repoName)
 taf.bootstrap()
 setwd("..")
-printDir()
+printDir(repoName)
 ```
 
 ## Get the ICES Word template
 
-```{r setup2, echo=FALSE, message=FALSE, warning=FALSE}
-source("R/utilities.R")
+```{r cleanup, echo = FALSE}
+unlink(repoName, recursive = TRUE)
 ```
 
 We will start with an empty repository
@@ -115,9 +114,7 @@ We will start with an empty repository
 taf.skeleton(repoName, force = TRUE)
 
 # get skeleton path structure
-paths <- dir(repoName, full.names = TRUE, recursive = TRUE)
-paths <- c(paste0(repoName, "/bootstrap/initial/data/"), paths)
-printDir(paths)
+printDir(repoName)
 ```
 
 To download this file for use in an automated report for a
@@ -158,7 +155,7 @@ setwd("..")
 The directory structure should now look like this:
 
 ```{r print-dir, results='asis', echo=FALSE}
-printDir()
+printDir(repoName)
 ```
 
 Now we can run  `r taflink("taf.bootstrap")` to process the script to
@@ -168,7 +165,7 @@ download the Word template file and now the directory structure will look like t
 setwd(repoName)
 taf.bootstrap()
 setwd("..")
-printDir()
+printDir(repoName)
 ```
 
 ## Further `DATA.bib` entries
