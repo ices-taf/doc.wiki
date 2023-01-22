@@ -78,29 +78,30 @@ appropriate, and finally check the whole thing runs by calling
 The final project should look like this:
 
 ``` r
+                          
  example-3                
   ¦--bootstrap            
-  ¦   ¦--DATA.bib         
   ¦   ¦--data             
   ¦   ¦   ¦--cars.csv     
   ¦   ¦   °--trees.csv    
+  ¦   ¦--DATA.bib         
   ¦   °--initial          
   ¦       °--data         
   ¦           ¦--cars.csv 
   ¦           °--trees.csv
-  ¦--data.R               
   ¦--data                 
   ¦   °--trees.csv        
-  ¦--model.R              
+  ¦--data.R               
   ¦--model                
   ¦   °--fits.Rdata       
-  ¦--output.R             
+  ¦--model.R              
   ¦--output               
   ¦   °--tree_fits.csv    
-  ¦--report.R             
-  °--report               
-      ¦--coplot.png       
-      ¦--pairs_plot.png   
-      ¦--scatter_plot.png 
-      °--taf_fits_rnd.csv 
+  ¦--output.R             
+  ¦--report               
+  ¦   ¦--coplot.png       
+  ¦   ¦--pairs_plot.png   
+  ¦   ¦--scatter_plot.png 
+  ¦   °--taf_fits_rnd.csv 
+  °--report.R             
 ```

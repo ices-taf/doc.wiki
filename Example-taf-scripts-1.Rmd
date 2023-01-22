@@ -84,18 +84,18 @@ The final project should look like this:
 
 ```{r, message=FALSE, echo=FALSE}
 run_dir <- download.analysis("ices-taf-dev/wiki-example-3")
-x <- capture.output(run.analysis(run_dir))
-mkdir("example-3")
-cp(file.path(run_dir, "*"), "example-3")
+tafdir <- "example-3"
+mkdir(tafdir)
+cp(file.path(run_dir, "*"), tafdir)
+x <- capture.output(run.analysis(tafdir))
 ```
 
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir("example-3", full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 
 ```{r, echo = FALSE}
-unlink("example-3", recursive = TRUE)
+unlink(tafdir, recursive = TRUE)
 ```
