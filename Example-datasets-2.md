@@ -3,8 +3,8 @@ See also: [Creating TAF datasets](Creating-TAF-datasets), [Bib
 entries](Bib-entries), [Example data records (bib
 entries)](Example-data-records).
 
-This page was based on using the `icesTAF` package version `4.0.0` dated
-`2022-09-07`.
+This page was based on using the `icesTAF` package version `4.1.0` dated
+`2023-01-22`.
 
 This example requires a package to be installed that is not on CRAN.
 Please ensure you have the package `stockasessment` by running
@@ -157,20 +157,15 @@ and after running
 taf.bootstrap()
 ```
 
-    ## [07:26:55] Bootstrap procedure running...
+    ## [14:18:08] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [07:26:55] * sam_data
+    ## [14:18:08] * sam_data
 
-    ## [07:26:56] * sam_fit
+    ## [14:18:10] * sam_fit
 
-    ## Warning in checkMatrixPackageVersion(): Package version inconsistency detected.
-    ## TMB was built with Matrix version 1.4.1
-    ## Current Matrix version is 1.5.0
-    ## Please re-install 'TMB' from source using install.packages('TMB', type = 'source') or ask CRAN for a binary version of 'TMB' matching CRAN's 'Matrix' package
-
-    ## [07:26:57] Bootstrap procedure done
+    ## [14:18:11] Boot procedure done
 
 your project should now look like this:
 

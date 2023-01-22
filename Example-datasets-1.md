@@ -3,8 +3,8 @@ See also: [Creating TAF datasets](Creating-TAF-datasets), [Bib
 entries](Bib-entries), [Example data records (bib
 entries)](Example-data-records).
 
-This page was based on using the `icesTAF` package version `4.0.0` dated
-`2022-09-07`.
+This page was based on using the `icesTAF` package version `4.1.0` dated
+`2023-01-22`.
 
 The resulting TAF analysis created from this example is on GitHub:
 [github.com/ices-taf-dev/wiki-example-1](https://github.com/ices-taf-dev/wiki-example-1),
@@ -113,13 +113,13 @@ after running
 taf.bootstrap()
 ```
 
-    ## [07:26:47] Bootstrap procedure running...
+    ## [14:17:09] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [07:26:47] * trees.csv
+    ## [14:17:10] * trees.csv
 
-    ## [07:26:47] Bootstrap procedure done
+    ## [14:17:10] Boot procedure done
 
 your project should now look like this:
 
@@ -204,15 +204,15 @@ after running
 taf.bootstrap()
 ```
 
-    ## [07:26:47] Bootstrap procedure running...
+    ## [14:17:10] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [07:26:47] * trees.csv
+    ## [14:17:10] * trees.csv
 
-    ## [07:26:47] * my-collection
+    ## [14:17:10] * my-collection
 
-    ## [07:26:47] Bootstrap procedure done
+    ## [14:17:10] Boot procedure done
 
 your project should now look like this:
 
@@ -277,17 +277,17 @@ after running
 taf.bootstrap()
 ```
 
-    ## [07:26:48] Bootstrap procedure running...
+    ## [14:17:10] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [07:26:48] * trees.csv
+    ## [14:17:10] * trees.csv
 
-    ## [07:26:48] * my-collection
+    ## [14:17:10] * my-collection
 
-    ## [07:26:48] * HadSST.4.0.1.0_median.nc
+    ## [14:17:10] * HadSST.4.0.1.0_median.nc
 
-    ## [07:26:48] Bootstrap procedure done
+    ## [14:17:11] Boot procedure done
 
 your project should now look like this:
 
@@ -399,21 +399,21 @@ and after running
 taf.bootstrap()
 ```
 
-    ## [07:26:49] Bootstrap procedure running...
+    ## [14:17:11] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [07:26:49] * trees.csv
+    ## [14:17:11] * trees.csv
 
-    ## [07:26:49] * my-collection
+    ## [14:17:11] * my-collection
 
-    ## [07:26:49] * HadSST.4.0.1.0_median.nc
+    ## [14:17:11] * HadSST.4.0.1.0_median.nc
 
     ##   Skipping download of 'HadSST.4.0.1.0_median.nc' (already in place).
 
-    ## [07:26:49] * ospar-areas
+    ## [14:17:11] * ospar-areas
 
-    ## Linking to GEOS 3.9.1, GDAL 3.4.3, PROJ 7.2.1; sf_use_s2() is TRUE
+    ## Linking to GEOS 3.9.3, GDAL 3.5.2, PROJ 8.2.1; sf_use_s2() is TRUE
 
     ## Reading layer `OSPAR_subregions_20160418_3857' from data source 
     ##   `D:\projects\git\ices-taf\other\doc.wiki\example-1\bootstrap\data\ospar-areas\OSPAR_subregions_20160418_3857.shp' using driver `ESRI Shapefile'
@@ -426,7 +426,7 @@ taf.bootstrap()
     ## options:        GEOMETRY=AS_WKT 
     ## Writing 50 features with 4 fields and geometry type Multi Polygon.
 
-    ## [07:26:51] Bootstrap procedure done
+    ## [14:17:15] Boot procedure done
 
 your project should now look like this:
 
