@@ -1,12 +1,5 @@
-library(data.tree)
 library(icesTAF)
 library(icesTAFWeb)
-
-repoName <- "cod.27.47d20"
-
-if (dir.exists(repoName)) {
-  unlink(repoName, recursive = TRUE)
-}
 
 formatCode <- function(x, language = "r") {
   c(
@@ -16,22 +9,10 @@ formatCode <- function(x, language = "r") {
   )
 }
 
-printDir <- function(paths = NULL) {
-  if (is.null(paths)) {
-    # get skeleton path structure
-    paths <- dir(repoName, full.names = TRUE, recursive = TRUE)
-  }
-
+printDir <- function(path = ".") {
   # make a data.tree and print it
-  tree <- as.Node(data.frame(pathString = paths))
-  res <-
-    capture.output(
-      print(
-        as.data.frame(tree),
-        row.names = FALSE
-      )
-    )
-  cat(formatCode(res[-1]), sep = "\n")
+  res <- capture.output(dir.tree(path))
+  cat(formatCode(res), sep = "\n")
 }
 
 taflink <- function(x) {
