@@ -103,7 +103,7 @@ printDir(repoName)
 
 ## Get the ICES Word template
 
-```{r cleanup, echo = FALSE}
+```{r cleanup1, echo = FALSE}
 unlink(repoName, recursive = TRUE)
 ```
 
@@ -260,4 +260,8 @@ species_lookup <-
   unique()
 
 write.taf(species_lookup, quote = TRUE)
+```
+
+```{r cleanup2, echo = FALSE}
+unlink(repoName, recursive = TRUE)
 ```

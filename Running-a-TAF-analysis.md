@@ -57,7 +57,7 @@ which results in the following files and directories:
 ``` r
                                                      
  .                                                   
-  °--2019_san.sa.6-20230122-191414                   
+  °--2019_san.sa.6-20230122-193155                   
       ¦--bootstrap                                   
       ¦   ¦--DATA.bib                                
       ¦   °--initial                                 
@@ -116,15 +116,15 @@ oldwd <- setwd(run_dir)
 taf.bootstrap()
 ```
 
-    ## [19:14:19] Boot procedure running...
+    ## [19:31:57] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [19:14:19] * reportTemplate.docx
+    ## [19:31:57] * reportTemplate.docx
 
-    ## [19:14:20] * sandeel_assessment_1982_2018.csv
+    ## [19:31:57] * sandeel_assessment_1982_2018.csv
 
-    ## [19:14:20] Boot procedure done
+    ## [19:31:57] Boot procedure done
 
 ``` r
 setwd(oldwd)
@@ -136,7 +136,7 @@ which gathers data and software specified in the `DATA.bib` and
 ``` r
                                                      
  .                                                   
-  °--2019_san.sa.6-20230122-191414                   
+  °--2019_san.sa.6-20230122-193155                   
       ¦--bootstrap                                   
       ¦   ¦--data                                    
       ¦   ¦   ¦--reportTemplate.docx                 
@@ -235,7 +235,7 @@ and gives us the complete output from the TAF analyses.
 ``` r
                                                      
  .                                                   
-  °--2019_san.sa.6-20230122-191414                   
+  °--2019_san.sa.6-20230122-193155                   
       ¦--bootstrap                                   
       ¦   ¦--data                                    
       ¦   ¦   ¦--reportTemplate.docx                 
