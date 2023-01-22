@@ -58,9 +58,7 @@ resulting in the following:
 ```{r, echo = FALSE, results="asis"}
 tafdir <- "example-2"
 # get skeleton path structure
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-paths <- c(paste0(tafdir, "/bootstrap/initial/data/"), paths)
-printDir(paths)
+printDir(tafdir)
 ```
 
 ## Adding SAM input data via a bootstrap script
@@ -88,8 +86,7 @@ save(fit, file = "fit.rData")
 bootsrap scripts such as this one, goes in the `bootstrap` folder:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 a second script to get the fitted model object is given below:
@@ -140,8 +137,7 @@ draft.data(
 resulting the project looking like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 
@@ -153,8 +149,7 @@ taf.bootstrap()
 your project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 Now we have a folder with the same name as the script we created, and inside this is any files

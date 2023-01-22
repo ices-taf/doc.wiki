@@ -54,9 +54,7 @@ resulting in the following:
 ```{r, echo = FALSE, results="asis"}
 tafdir <- "example-1"
 # get skeleton path structure
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-paths <- c(paste0(tafdir, "/bootstrap/initial/data/"), paths)
-printDir(paths)
+printDir(tafdir)
 ```
 
 ## Adding a local dataset
@@ -77,9 +75,7 @@ write.taf(trees, dir = "bootstrap/initial/data")
 and now your project should look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-paths <- c(paste0(tafdir, "/bootstrap/initial/data/"), paths)
-printDir(paths)
+printDir(tafdir)
 ```
 
 The way TAF works, is that only data in `bootstrap/data` are allowed to be used by the TAF scripts,
@@ -109,8 +105,7 @@ taf.bootstrap()
 your project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 and you will have succesfully save, documented and imported (via running `taf.bootstrap()`) a
@@ -136,8 +131,7 @@ write.taf(cars, dir = "bootstrap/initial/data/my-collection")
 and now your project should look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 Again we document this using `draft.data()` to add it to the `DATA.bib` file, but this time there are
@@ -168,8 +162,7 @@ taf.bootstrap()
 your project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 and you will have succesfully save, documented and imported (via running `taf.bootstrap()`) a
@@ -211,8 +204,7 @@ taf.bootstrap()
 your project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 and you will have succesfully downloaded, documented and imported (via running `taf.bootstrap()`) a
@@ -257,8 +249,7 @@ unlink(dir(pattern = "OSPAR_subregions_20160418_3857"))
 bootsrap scripts such as this one, goes in the `bootstrap` folder, 
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 and are decsribed in more detail in [Bib entries](Bib-entries). We then document it and add an 
@@ -285,8 +276,7 @@ taf.bootstrap()
 your project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 Now we have a folder with the same name as the script we created, and inside this is any files

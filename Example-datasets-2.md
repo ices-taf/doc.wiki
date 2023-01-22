@@ -52,6 +52,7 @@ setwd("example-2")
 resulting in the following:
 
 ``` r
+                 
  example-2       
   ¦--bootstrap   
   ¦   °--initial 
@@ -86,8 +87,11 @@ save(fit, file = "fit.rData")
 bootsrap scripts such as this one, goes in the `bootstrap` folder:
 
 ``` r
+                  
  example-2        
   ¦--bootstrap    
+  ¦   ¦--initial  
+  ¦   ¦   °--data 
   ¦   °--sam_fit.R
   ¦--data.R       
   ¦--model.R      
@@ -140,9 +144,12 @@ draft.data(
 resulting the project looking like this:
 
 ``` r
+                   
  example-2         
   ¦--bootstrap     
   ¦   ¦--DATA.bib  
+  ¦   ¦--initial   
+  ¦   ¦   °--data  
   ¦   ¦--sam_data.R
   ¦   °--sam_fit.R 
   ¦--data.R        
@@ -157,22 +164,22 @@ and after running
 taf.bootstrap()
 ```
 
-    ## [14:18:08] Boot procedure running...
+    ## [19:37:00] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [14:18:08] * sam_data
+    ## [19:37:00] * sam_data
 
-    ## [14:18:10] * sam_fit
+    ## [19:37:01] * sam_fit
 
-    ## [14:18:11] Boot procedure done
+    ## [19:37:03] Boot procedure done
 
 your project should now look like this:
 
 ``` r
+                           
  example-2                 
   ¦--bootstrap             
-  ¦   ¦--DATA.bib          
   ¦   ¦--data              
   ¦   ¦   ¦--sam_data      
   ¦   ¦   ¦   ¦--cn.dat    
@@ -188,6 +195,9 @@ your project should now look like this:
   ¦   ¦   ¦   °--sw.dat    
   ¦   ¦   °--sam_fit       
   ¦   ¦       °--fit.rData 
+  ¦   ¦--DATA.bib          
+  ¦   ¦--initial           
+  ¦   ¦   °--data          
   ¦   ¦--sam_data.R        
   ¦   °--sam_fit.R         
   ¦--data.R                
