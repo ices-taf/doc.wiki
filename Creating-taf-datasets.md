@@ -2,8 +2,8 @@
 See also: [Bib entries](Bib-entries), [Example data
 records](Example-data-records).
 
-This page was based on using the `icesTAF` package version `4.0.0` dated
-`2022-09-07`.
+This page was based on using the `icesTAF` package version `4.1.0` dated
+`2023-01-22`.
 
 ## In this guide
 

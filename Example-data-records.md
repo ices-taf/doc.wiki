@@ -2,8 +2,8 @@
 See also: [Creating a TAF analysis](Creating-a-TAF-analysis), [Bib
 entries](Bib-entries).
 
-This page was based on using the `icesTAF` package version `3.3.3` dated
-`2020-01-29`.
+This page was based on using the `icesTAF` package version `4.1.0` dated
+`2023-01-22`.
 
 ## In this guide
 
@@ -46,7 +46,7 @@ creating the following metadata record in `DATA.bib`
 ``` r
 @Misc{icesareas,
   originator = {ICES},
-  year       = {2020},
+  year       = {2023},
   title      = {ICES Areas ESRI Shapefile},
   access     = {Public},
   source     = {script},
@@ -99,6 +99,7 @@ taf.bootstrap()
   ¦   ¦--DATA.bib                                          
   ¦   ¦--data                                              
   ¦   ¦   °--icesareas                                     
+  ¦   ¦       ¦--DISCLAIMER_GIS.txt                        
   ¦   ¦       ¦--ICES_Areas_20160601_cut_dense_3857.cpg    
   ¦   ¦       ¦--ICES_Areas_20160601_cut_dense_3857.dbf    
   ¦   ¦       ¦--ICES_Areas_20160601_cut_dense_3857.prj    
@@ -139,7 +140,7 @@ record in `DATA.bib`
 ``` r
 @Misc{reportTemplate.docx,
   originator = {ICES},
-  year       = {2020},
+  year       = {2023},
   title      = {ICES TAF Word template for report automation},
   access     = {Public},
   source     = {https://github.com/ices-taf/doc/raw/master/reportTemplate.docx},
