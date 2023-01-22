@@ -3,8 +3,8 @@ See also: [Getting set up](Getting-set-up), [Running a TAF
 analysis](Running-a-TAF-analysis), [Creating TAF
 datasets](Creating-TAF-datasets).
 
-This page was based on using the `icesTAF` package version `4.0.1` dated
-`2022-09-07`.
+This page was based on using the `icesTAF` package version `4.1.0` dated
+`2023-01-22`.
 
 The resulting TAF analysis created from this example is on GitHub:
 [github.com/ices-taf-dev/wiki-example-3](https://github.com/ices-taf-dev/wiki-example-3),
