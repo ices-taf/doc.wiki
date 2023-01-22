@@ -15,6 +15,9 @@ dated ```r packageDate("icesTAF")```.
 ## In this guide
 
 * [Finding a TAF analysis](#finding-a-taf-analysis)
+* [Getting the code](#getting-the-code)
+* [Running the code](#running-the-code)
+* [Rounding up](#rounding-up)
 
 
 ## Finding an analysis

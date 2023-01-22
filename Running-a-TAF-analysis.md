@@ -7,6 +7,9 @@ This page was based on using the `icesTAF` package version `4.1.0` dated
 ## In this guide
 
   - [Finding a TAF analysis](#finding-a-taf-analysis)
+  - [Getting the code](#getting-the-code)
+  - [Running the code](#running-the-code)
+  - [Rounding up](#rounding-up)
 
 ## Finding an analysis
 
@@ -53,7 +56,7 @@ which results in the following files and directories:
 
 ``` r
  .                                                   
-  °--2019_san.sa.6-20230122-134713                   
+  °--2019_san.sa.6-20230122-140732                   
       ¦--bootstrap                                   
       ¦   ¦--DATA.bib                                
       ¦   °--initial                                 
@@ -112,15 +115,15 @@ oldwd <- setwd(run_dir)
 taf.bootstrap()
 ```
 
-    ## [13:47:15] Boot procedure running...
+    ## [14:07:34] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [13:47:15] * reportTemplate.docx
+    ## [14:07:34] * reportTemplate.docx
 
-    ## [13:47:15] * sandeel_assessment_1982_2018.csv
+    ## [14:07:35] * sandeel_assessment_1982_2018.csv
 
-    ## [13:47:15] Boot procedure done
+    ## [14:07:35] Boot procedure done
 
 ``` r
 setwd(oldwd)
@@ -131,7 +134,7 @@ which gathers data and software specified in the `DATA.bib` and
 
 ``` r
  .                                                   
-  °--2019_san.sa.6-20230122-134713                   
+  °--2019_san.sa.6-20230122-140732                   
       ¦--bootstrap                                   
       ¦   ¦--DATA.bib                                
       ¦   ¦--data                                    
@@ -229,7 +232,7 @@ and gives us the complete output from the TAF analyses.
 
 ``` r
  .                                                   
-  °--2019_san.sa.6-20230122-134713                   
+  °--2019_san.sa.6-20230122-140732                   
       ¦--bootstrap                                   
       ¦   ¦--DATA.bib                                
       ¦   ¦--data                                    
