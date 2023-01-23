@@ -8,11 +8,11 @@ These pages are intented to provide useful guidance on using the
 various features of TAF.  Please select a topic on the side to learn
 more about TAF.
 
-| :exclamation:  All examples in this wiki use the most recent version of iceTAF   |
+| :exclamation:  All examples in this wiki use the most recent version of icesTAF   |
 |-----------------------------------------|
 
 ```r 
-# run the following lines in R to update to the most recent versions
+# run the following lines in R to update to the most recent version of icesTAF
 install.packages("icesTAF", repos = c(
   icestoolsprod = 'https://ices-tools-prod.r-universe.dev',
   CRAN = 'https://cloud.r-project.org'))
