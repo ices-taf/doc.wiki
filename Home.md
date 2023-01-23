@@ -7,16 +7,11 @@ TAF.
 
 | :exclamation: All examples in this wiki use the most recent version of iceTAF |
 | ----------------------------------------------------------------------------- |
-
-please run the following lines in R to update to the most recent
-versions:
-
-``` r
-install.packages(c("TAF", "icesTAF"), repos = "https://ices-tools-prod.r-universe.dev")
-```
-
-| :exclamation: |
-| ------------- |
+|                                                                               |
+| please run the following lines in R to update to the most recent versions:    |
+|                                                                               |
+| :exclamation:                                                                 |
+| —————————————–                                                                |
 
 Suggested pages to begin with:
 
