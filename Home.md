@@ -10,7 +10,7 @@ TAF.
 | please run the following lines in R to update to the most recent versions:    |
 
 ``` r
-install.packages(c("TAF", "icesTAF"), repos = c(
+install.packages("icesTAF", repos = c(
   icestoolsprod = 'https://ices-tools-prod.r-universe.dev',
   CRAN = 'https://cloud.r-project.org'))
 ```
