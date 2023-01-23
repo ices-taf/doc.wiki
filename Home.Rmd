@@ -8,6 +8,15 @@ These pages are intented to provide useful guidance on using the
 various features of TAF.  Please select a topic on the side to learn
 more about TAF.
 
+| :exclamation:  All examples in this wiki use the most recent version of iceTAF   |
+|-----------------------------------------|
+
+please run the following lines in R to update to the most recent versions:
+```r
+install.packages(c("TAF", "icesTAF"), repos = "https://ices-tools-prod.r-universe.dev")
+```
+
+
 Suggested pages to begin with:
 
 * [Getting set up](Getting-set-up)
