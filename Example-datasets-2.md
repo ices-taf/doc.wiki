@@ -4,7 +4,7 @@ entries](Bib-entries), [Example data records (bib
 entries)](Example-data-records).
 
 This page was based on using the `icesTAF` package version `4.1.0` dated
-`2023-01-22`.
+`2023-01-23`.
 
 This example requires a package to be installed that is not on CRAN.
 Please ensure you have the package `stockasessment` by running
@@ -164,15 +164,15 @@ and after running
 taf.bootstrap()
 ```
 
-    ## [19:37:00] Boot procedure running...
+    ## [12:02:19] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [19:37:00] * sam_data
+    ## [12:02:19] * sam_data
 
-    ## [19:37:01] * sam_fit
+    ## [12:02:20] * sam_fit
 
-    ## [19:37:03] Boot procedure done
+    ## [12:02:23] Boot procedure done
 
 your project should now look like this:
 
