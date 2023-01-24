@@ -4,7 +4,7 @@ entries](Bib-entries), [Example data records (bib
 entries)](Example-data-records).
 
 This page was based on using the `icesTAF` package version `4.1.0` dated
-`2023-01-22`.
+`2023-01-23`.
 
 The resulting TAF analysis created from this example is on GitHub:
 [github.com/ices-taf-dev/wiki-example-1](https://github.com/ices-taf-dev/wiki-example-1),
@@ -48,22 +48,15 @@ setwd("example-1")
 resulting in the following:
 
 ``` r
-                              
- example-1                    
-  ¦--bootstrap                
-  ¦   ¦--data                 
-  ¦   ¦   °--trees.csv        
-  ¦   ¦--DATA.bib             
-  ¦   °--initial              
-  ¦       °--data             
-  ¦           ¦--my-collection
-  ¦           ¦   ¦--cars.csv 
-  ¦           ¦   °--trees.csv
-  ¦           °--trees.csv    
-  ¦--data.R                   
-  ¦--model.R                  
-  ¦--output.R                 
-  °--report.R                 
+                 
+ example-1       
+  ¦--bootstrap   
+  ¦   °--initial 
+  ¦       °--data
+  ¦--data.R      
+  ¦--model.R     
+  ¦--output.R    
+  °--report.R    
 ```
 
 ## Adding a local dataset
@@ -84,22 +77,16 @@ write.taf(trees, dir = "bootstrap/initial/data")
 and now your project should look like this:
 
 ``` r
-                              
- example-1                    
-  ¦--bootstrap                
-  ¦   ¦--data                 
-  ¦   ¦   °--trees.csv        
-  ¦   ¦--DATA.bib             
-  ¦   °--initial              
-  ¦       °--data             
-  ¦           ¦--my-collection
-  ¦           ¦   ¦--cars.csv 
-  ¦           ¦   °--trees.csv
-  ¦           °--trees.csv    
-  ¦--data.R                   
-  ¦--model.R                  
-  ¦--output.R                 
-  °--report.R                 
+                          
+ example-1                
+  ¦--bootstrap            
+  ¦   °--initial          
+  ¦       °--data         
+  ¦           °--trees.csv
+  ¦--data.R               
+  ¦--model.R              
+  ¦--output.R             
+  °--report.R             
 ```
 
 The way TAF works, is that only data in `bootstrap/data` are allowed to
@@ -128,33 +115,30 @@ after running
 taf.bootstrap()
 ```
 
-    ## [19:39:08] Boot procedure running...
+    ## [12:00:36] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [19:39:08] * trees.csv
+    ## [12:00:36] * trees.csv
 
-    ## [19:39:08] Boot procedure done
+    ## [12:00:36] Boot procedure done
 
 your project should now look like this:
 
 ``` r
-                              
- example-1                    
-  ¦--bootstrap                
-  ¦   ¦--data                 
-  ¦   ¦   °--trees.csv        
-  ¦   ¦--DATA.bib             
-  ¦   °--initial              
-  ¦       °--data             
-  ¦           ¦--my-collection
-  ¦           ¦   ¦--cars.csv 
-  ¦           ¦   °--trees.csv
-  ¦           °--trees.csv    
-  ¦--data.R                   
-  ¦--model.R                  
-  ¦--output.R                 
-  °--report.R                 
+                          
+ example-1                
+  ¦--bootstrap            
+  ¦   ¦--data             
+  ¦   ¦   °--trees.csv    
+  ¦   ¦--DATA.bib         
+  ¦   °--initial          
+  ¦       °--data         
+  ¦           °--trees.csv
+  ¦--data.R               
+  ¦--model.R              
+  ¦--output.R             
+  °--report.R             
 ```
 
 and you will have succesfully save, documented and imported (via running
@@ -224,15 +208,15 @@ after running
 taf.bootstrap()
 ```
 
-    ## [19:39:08] Boot procedure running...
+    ## [12:00:37] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [19:39:08] * trees.csv
+    ## [12:00:37] * trees.csv
 
-    ## [19:39:08] * my-collection
+    ## [12:00:37] * my-collection
 
-    ## [19:39:08] Boot procedure done
+    ## [12:00:37] Boot procedure done
 
 your project should now look like this:
 
@@ -298,17 +282,17 @@ after running
 taf.bootstrap()
 ```
 
-    ## [19:39:08] Boot procedure running...
+    ## [12:00:37] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [19:39:08] * trees.csv
+    ## [12:00:37] * trees.csv
 
-    ## [19:39:08] * my-collection
+    ## [12:00:37] * my-collection
 
-    ## [19:39:08] * HadSST.4.0.1.0_median.nc
+    ## [12:00:37] * HadSST.4.0.1.0_median.nc
 
-    ## [19:39:09] Boot procedure done
+    ## [12:00:39] Boot procedure done
 
 your project should now look like this:
 
@@ -422,19 +406,19 @@ and after running
 taf.bootstrap()
 ```
 
-    ## [19:39:09] Boot procedure running...
+    ## [12:00:40] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [19:39:09] * trees.csv
+    ## [12:00:40] * trees.csv
 
-    ## [19:39:09] * my-collection
+    ## [12:00:40] * my-collection
 
-    ## [19:39:09] * HadSST.4.0.1.0_median.nc
+    ## [12:00:40] * HadSST.4.0.1.0_median.nc
 
     ##   Skipping download of 'HadSST.4.0.1.0_median.nc' (already in place).
 
-    ## [19:39:09] * ospar-areas
+    ## [12:00:40] * ospar-areas
 
     ## Linking to GEOS 3.9.3, GDAL 3.5.2, PROJ 8.2.1; sf_use_s2() is TRUE
 
@@ -449,7 +433,7 @@ taf.bootstrap()
     ## options:        GEOMETRY=AS_WKT 
     ## Writing 50 features with 4 fields and geometry type Multi Polygon.
 
-    ## [19:39:13] Boot procedure done
+    ## [12:00:47] Boot procedure done
 
 your project should now look like this:
 
