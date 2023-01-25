@@ -67,12 +67,12 @@ tafdir <- "example-4"
 printDir(tafdir)
 ```
 
-```{r, echo = FALSE}
+```{r, echo = FALSE, message=FALSE}
 run_dir <- download.analysis("ices-taf-dev/wiki-example-stockassessment")
 ```
 
 and after running
-```{r, echo = -3}
+```{r, echo = 2}
 setwd(tafdir)
 taf.bootstrap()
 setwd("..")
@@ -283,7 +283,7 @@ save(retro_fit, file = "model/retro_fit.RData")
 
 And this concludes the model script. To test the script you can run `sourceTAF("model")`
 
-```{r, echo=3}
+```{r, echo=3, include = FALSE}
 cp(file.path(run_dir, "model.R"), file.path(tafdir))
 setwd(tafdir)
 sourceTAF("model")
@@ -545,7 +545,7 @@ printDir(tafdir)
 
 Once all this code is in place the whole report section can be run `sourceTAF("report")`
 
-```{r, echo=3}
+```{r, echo=2}
 setwd(tafdir)
 sourceTAF("report")
 setwd("..")
@@ -558,4 +558,13 @@ printDir(tafdir)
 
 ```{r, echo = FALSE}
 unlink("example-4", recursive = TRUE)
+```
+
+The final check that everything is working from start to finish is to run:
+
+```{r, eval=FALSE}
+# re run bootstrap, downloading all data again
+taf.bootstrap(taf = TRUE)
+# clean all folders and rerun from scratch
+sourceAll()
 ```
