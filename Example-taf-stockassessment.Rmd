@@ -54,31 +54,33 @@ created on stock [stockassessment.org/](https://stockassessment.org/), and in th
 call it `example-4` and choose the run called: `WBCod_2021_cand01`, and then moving our working 
 directory to this folder. We do this by running
 
-```{r}
-taf.skeleton.sa.org("example-4", "WBCod_2021_cand01")
+```{r, echo=-3}
+taf.skeleton.sa.org("example-4", "Cod_27_5b1")
 setwd("example-4")
+setwd("..")
 ```
 
 resulting in the following:
 ```{r, echo = FALSE, results="asis"}
-run_dir <- download.analysis("ices-taf-dev/wiki-example-stockassessment")
 tafdir <- "example-4"
 # get skeleton path structure
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-paths <- c(paste0(tafdir, "/bootstrap/initial/data/"), paths)
-printDir(paths)
+printDir(tafdir)
+```
+
+```{r, echo = FALSE}
+run_dir <- download.analysis("ices-taf-dev/wiki-example-stockassessment")
 ```
 
 and after running
-```{r, echo = -1}
+```{r, echo = -3}
 setwd(tafdir)
 taf.bootstrap()
+setwd("..")
 ```
 your project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 Now we have a input data and the fitted model object that we can use to create some standard TAF
@@ -138,29 +140,39 @@ library(stockassessment)
 mkdir("data")
 
 #  Read underlying data from bootstrap/data
+# quick utility function
+read.ices.taf <- function(...) {
+  read.ices(taf.data.path("sam_data", ...))
+}
 
 #  ## Catch-numbers-at-age ##
-catage <- read.ices(taf.data.path("sam_data/cn.dat"))
+catage <- read.ices.taf("cn.dat")
 
 #  ## Catch-weight-at-age ##
-wcatch <- read.ices(taf.data.path("sam_data/cw.dat"))
-wdiscards <- read.ices(taf.data.path("sam_data/dw.dat"))
-wlandings <- read.ices(taf.data.path("sam_data/lw.dat"))
+wcatch <- read.ices.taf("cw.dat")
+wdiscards <- read.ices.taf("dw.dat")
+wlandings <- read.ices.taf("lw.dat")
 
 #  ## Natural-mortality ##
-natmort <- read.ices(taf.data.path("sam_data/nm.dat"))
+natmort <- read.ices.taf("nm.dat")
+
+# maturity
+maturity <- read.ices.taf("mo.dat")
 
 #  ## Proportion of F before spawning ##
-propf <- read.ices(taf.data.path("sam_data/pf.dat"))
+propf <- read.ices.taf("pf.dat")
 
 #  ## Proportion of M before spawning ##
-propm <- read.ices(taf.data.path("sam_data/pm.dat"))
+propm <- read.ices.taf("pm.dat")
 
 #  ## Stock-weight-at-age ##
-wstock <- read.ices(taf.data.path("sam_data/sw.dat"))
+wstock <- read.ices.taf("sw.dat")
 
 # Landing fraction in catch at age
-landfrac <- read.ices(taf.data.path("sam_data/lf.dat"))
+landfrac <- read.ices.taf("lf.dat")
+
+# survey data
+surveys <- read.ices.taf("survey.dat")
 ```
 
 The next step is to do any preprocessing or calculations that you may need to do.  In this simple
@@ -170,8 +182,12 @@ example we don't need to do much
 ## 2 Preprocess data
 
 # landings
-latage <- catage * landfrac[, -1]
-datage <- catage * (1 - landfrac[, -1])
+latage <- catage * landfrac
+datage <- catage * (1 - landfrac)
+
+# put surveys in seperate matrices (for writing out)
+survey_summer <- surveys[[1]]
+survey_spring <- surveys[[2]]
 ```
 
 And finally when we are done, it is recommended that you write out your input data in a human (easily) readable
@@ -183,9 +199,28 @@ write.taf(
   c(
     "catage", "latage", "datage", "wstock", "wcatch",
     "wdiscards", "wlandings", "natmort", "propf", "propm",
-    "landfrac"),
+    "landfrac", "survey_summer", "survey_spring"
+  ),
   dir = "data"
 )
+
+## write model files
+
+dat <- setup.sam.data(
+  surveys = surveys,
+  residual.fleet = catage,
+  prop.mature = maturity,
+  stock.mean.weight = wstock,
+  catch.mean.weight = wcatch,
+  dis.mean.weight = wdiscards,
+  land.mean.weight = wlandings,
+  prop.f = propf,
+  prop.m = propm,
+  natural.mortality = natmort,
+  land.frac = landfrac
+)
+
+save(dat, file = "data/data.RData")
 ```
 
 And this concludes the data script. To test the script you can run `sourceTAF("data")`
@@ -194,12 +229,12 @@ And this concludes the data script. To test the script you can run `sourceTAF("d
 cp(file.path(run_dir, "data.R"), file.path(tafdir))
 setwd(tafdir)
 sourceTAF("data")
+setwd("..")
 ```
 your project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 ## Running a model
@@ -214,14 +249,34 @@ run a retrospective analysis. then save the results in the model folder.
 ## Before:
 ## After:
 
+# load libraries
 library(icesTAF)
+library(stockassessment)
 
+# ensure model dir exists
 mkdir("model")
 
-(load(taf.data.path("sam_fit/fit.RData")))
+# load data required
+load("data/data.RData", verbose = TRUE)
 
-retro_fit <- stockassessment::retro(fit, year = 2017:2021)
+# setup configuration
+conf <-
+  loadConf(
+    dat,
+    "bootstrap/data/sam_config/model.cfg",
+    patch = TRUE
+  )
 
+# define parameters
+par <- defpar(dat, conf)
+
+# fit model
+fit <- sam.fit(dat, conf, par)
+
+# retrospective fits
+retro_fit <- retro(fit, year = 5)
+
+# save model fits
 save(fit, file = "model/fit.RData")
 save(retro_fit, file = "model/retro_fit.RData")
 ```
@@ -232,12 +287,12 @@ And this concludes the model script. To test the script you can run `sourceTAF("
 cp(file.path(run_dir, "model.R"), file.path(tafdir))
 setwd(tafdir)
 sourceTAF("model")
+setwd("..")
 ```
 your project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 ## Writing TAF tables
@@ -249,15 +304,6 @@ full precision, outputs. This is much like the data section, but we are dealing 
 ## Extract results of interest, write TAF output tables
 
 ## Before:
-## After:
-
-library(icesTAF)
-
-mkdir("output")
-
-## Extract results of interest, write TAF output tables
-
-## Before:
 ## After: csv tables of assessment output
 
 library(icesTAF)
@@ -266,7 +312,7 @@ library(stockassessment)
 mkdir("output")
 
 # load fit
-(load("model/fit.rData"))
+load("model/fit.rData", verbose = TRUE)
 
 # Model Parameters
 partab <- partable(fit)
@@ -289,7 +335,7 @@ colnames(tsb) <- c("TSB", "Low", "High")
 
 # Summary Table
 tab.summary <- cbind(as.data.frame(summary(fit)), tsb)
-tab.summary <- cbind(tab.summary, rbind(catab, NA))
+tab.summary <- cbind(tab.summary, catab)
 # should probably make Low and High column names unique R_Low etc.
 
 mohns_rho <- mohn(retro_fit)
@@ -308,12 +354,12 @@ This concludes the ouput script. To test the script you can run `sourceTAF("outp
 cp(file.path(run_dir, "output.R"), file.path(tafdir))
 setwd(tafdir)
 sourceTAF("output")
+setwd("..")
 ```
 your project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
 
 ## Formatted output for reporting 
@@ -325,8 +371,6 @@ example we are going to make three seperate scripts, and an R markdown script to
 
 * report_plots.R
 * report_tables.R
-* report_doc.R
-* report.Rmd
 
 This means that the central `report.R` script will look like this:
 ```{r, eval=FALSE}
@@ -394,7 +438,7 @@ A simple `report_tables.R` script is
 ```{r, eval=FALSE}
 mkdir("report")
 
-(load("model/fit.RData"))
+load("model/fit.RData", verbose = TRUE)
 
 years <- unique(fit$data$aux[, "year"])
 
@@ -407,6 +451,19 @@ catage <- rbind(catage, mean = colMeans(catage))
 
 write.taf(catage, "report/catage.csv")
 ```
+
+
+## Writting an RMarkdown report
+
+
+In completing this section we will create three more scripts:
+
+* report_doc.R
+* report.Rmd
+* utilities.R
+
+And add an extra record to the `DATA.bib` file, which will get a template word document that will be
+used in the `report.Rmd` to produce a work document with preset formatting.
 
 And the `report_doc.R` script will generally look like this
 ```{r, eval=FALSE}
@@ -427,29 +484,77 @@ cp("report.html", "report", move = TRUE)
 cp("report.docx", "report", move = TRUE)
 ```
 
+The utilities script is a place you can keep useful functions. In this
+exmaple it is a function to help make nice tables, and contains just
+one function
+
+```{r, eval = FALSE}
+# utilities.R
+style_table1 <- function(tab) {
+  # Capitalize first letter of column, make header, last column and second
+  # last row in boldface and make last row italic
+  names(tab) <- pandoc.strong.return(names(tab))
+  emphasize.strong.cols(ncol(tab))
+  emphasize.strong.rows(nrow(tab))
+  set.alignment("right")
+
+  return(tab)
+}
+```
+
 The `report.Rmd` script is very much an example and not a suggestion. (more to come later).
 
 The code is found here: [report.Rmd](https://github.com/ices-taf-dev/wiki-example-stockassessment/blob/main/report.Rmd)
 
-Once all this code is in place the whole report section can be run `sourceTAF("report")`
+and this requires an additional file in the bootstrap data folder, a word
+document that acts like a template for formats and styles. To add this run:
 
-```{r, echo=8}
+```{r, echo = 2:11}
+setwd(tafdir)
+draft.data(
+  data.scripts = NULL,
+  data.files = "reportTemplate.docx",
+  originator = "ICES",
+  year = 2019,
+  title = "ICES TAF word template for report automation",
+  source = "https://github.com/ices-taf/doc/raw/master/reportTemplate.docx",
+  append = TRUE,
+  file = TRUE
+)
+setwd("..")
+```
+and then run `taf.bootstrap()` again to fetch the word template into the
+`bootstrap/data` folder
+
+```{r, echo = 2}
+setwd(tafdir)
+taf.bootstrap()
+setwd("..")
+```
+
+your project should now look like this:
+```{r, echo = FALSE, results="asis"}
 cp(file.path(run_dir, "report.R"), file.path(tafdir))
 cp(file.path(run_dir, "report_plots.R"), file.path(tafdir))
 cp(file.path(run_dir, "report_tables.R"), file.path(tafdir))
 cp(file.path(run_dir, "report_doc.R"), file.path(tafdir))
 cp(file.path(run_dir, "report.Rmd"), file.path(tafdir))
 cp(file.path(run_dir, "utilities.R"), file.path(tafdir))
+printDir(tafdir)
+```
+
+Once all this code is in place the whole report section can be run `sourceTAF("report")`
+
+```{r, echo=3}
 setwd(tafdir)
 sourceTAF("report")
+setwd("..")
 ```
 your completed project should now look like this:
 
 ```{r, echo = FALSE, results="asis"}
-paths <- dir(tafdir, full.names = TRUE, recursive = TRUE)
-printDir(paths)
+printDir(tafdir)
 ```
-
 
 ```{r, echo = FALSE}
 unlink("example-4", recursive = TRUE)
