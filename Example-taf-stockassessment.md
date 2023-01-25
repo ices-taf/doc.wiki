@@ -86,15 +86,15 @@ and after running
 taf.bootstrap()
 ```
 
-    ## [12:57:47] Boot procedure running...
+    ## [14:12:10] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:57:47] * sam_data
+    ## [14:12:10] * sam_data
 
-    ## [12:57:48] * sam_config
+    ## [14:12:11] * sam_config
 
-    ## [12:57:48] Boot procedure done
+    ## [14:12:11] Boot procedure done
 
 your project should now look like this:
 
@@ -282,9 +282,9 @@ And this concludes the data script. To test the script you can run
 sourceTAF("data")
 ```
 
-    ## [12:57:48] data.R running...
+    ## [14:12:11] data.R running...
 
-    ## [12:57:48]   data.R done
+    ## [14:12:13]   data.R done
 
 your project should now look like this:
 
@@ -318,10 +318,11 @@ your project should now look like this:
   ¦   ¦--datage.csv        
   ¦   ¦--landfrac.csv      
   ¦   ¦--latage.csv        
-  ¦   ¦--maturity.csv      
   ¦   ¦--natmort.csv       
   ¦   ¦--propf.csv         
   ¦   ¦--propm.csv         
+  ¦   ¦--survey_spring.csv 
+  ¦   ¦--survey_summer.csv 
   ¦   ¦--wcatch.csv        
   ¦   ¦--wdiscards.csv     
   ¦   ¦--wlandings.csv     
@@ -412,10 +413,11 @@ your project should now look like this:
   ¦   ¦--datage.csv        
   ¦   ¦--landfrac.csv      
   ¦   ¦--latage.csv        
-  ¦   ¦--maturity.csv      
   ¦   ¦--natmort.csv       
   ¦   ¦--propf.csv         
   ¦   ¦--propm.csv         
+  ¦   ¦--survey_spring.csv 
+  ¦   ¦--survey_summer.csv 
   ¦   ¦--wcatch.csv        
   ¦   ¦--wdiscards.csv     
   ¦   ¦--wlandings.csv     
@@ -490,14 +492,14 @@ This concludes the ouput script. To test the script you can run
 sourceTAF("output")
 ```
 
-    ## [12:58:11] output.R running...
+    ## [14:12:38] output.R running...
 
     ## Loading objects:
     ##   fit
 
     ## Warning in FUN(X[[i]], ...): duplicated column name: Low
 
-    ## [12:58:11]   output.R done
+    ## [14:12:38]   output.R done
 
 your project should now look like this:
 
@@ -531,10 +533,11 @@ your project should now look like this:
   ¦   ¦--datage.csv        
   ¦   ¦--landfrac.csv      
   ¦   ¦--latage.csv        
-  ¦   ¦--maturity.csv      
   ¦   ¦--natmort.csv       
   ¦   ¦--propf.csv         
   ¦   ¦--propm.csv         
+  ¦   ¦--survey_spring.csv 
+  ¦   ¦--survey_summer.csv 
   ¦   ¦--wcatch.csv        
   ¦   ¦--wdiscards.csv     
   ¦   ¦--wlandings.csv     
@@ -729,21 +732,21 @@ and then run `taf.bootstrap()` again to fetch the word template into the
 taf.bootstrap()
 ```
 
-    ## [12:58:12] Boot procedure running...
+    ## [14:12:38] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:58:12] * sam_data
+    ## [14:12:38] * sam_data
 
     ##   Skipping script 'sam_data.R' (directory contains files already).
 
-    ## [12:58:12] * sam_config
+    ## [14:12:38] * sam_config
 
     ##   Skipping script 'sam_config.R' (directory contains files already).
 
-    ## [12:58:12] * reportTemplate.docx
+    ## [14:12:38] * reportTemplate.docx
 
-    ## [12:58:12] Boot procedure done
+    ## [14:12:39] Boot procedure done
 
 your project should now look like this:
 
@@ -778,10 +781,11 @@ your project should now look like this:
   ¦   ¦--datage.csv             
   ¦   ¦--landfrac.csv           
   ¦   ¦--latage.csv             
-  ¦   ¦--maturity.csv           
   ¦   ¦--natmort.csv            
   ¦   ¦--propf.csv              
   ¦   ¦--propm.csv              
+  ¦   ¦--survey_spring.csv      
+  ¦   ¦--survey_summer.csv      
   ¦   ¦--wcatch.csv             
   ¦   ¦--wdiscards.csv          
   ¦   ¦--wlandings.csv          
@@ -813,81 +817,81 @@ Once all this code is in place the whole report section can be run
 sourceTAF("report")
 ```
 
-    ## [12:58:12] report.R running...
+    ## [14:12:39] report.R running...
 
-    ## [12:58:12] report_plots.R running...
+    ## [14:12:39] report_plots.R running...
 
-    ## [12:58:13]   report_plots.R done
+    ## [14:12:40]   report_plots.R done
 
-    ## [12:58:13] report_tables.R running...
+    ## [14:12:40] report_tables.R running...
 
-    ## [12:58:13]   report_tables.R done
+    ## [14:12:40]   report_tables.R done
 
-    ## [12:58:13] report_doc.R running...
+    ## [14:12:40] report_doc.R running...
 
     ## 
     ## 
     ## processing file: report.Rmd
 
-    ##   |                                                                                   |                                                                           |   0%  |                                                                                   |....                                                                       |   6%
+    ##   |                                                                                 |                                                                         |   0%  |                                                                                 |....                                                                     |   6%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |.........                                                                  |  12%
+    ##   |                                                                                 |.........                                                                |  12%
     ## label: libraries (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                   |.............                                                              |  18%
+    ##   |                                                                                 |.............                                                            |  18%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |..................                                                         |  24%
+    ##   |                                                                                 |.................                                                        |  24%
     ## label: chunk_setup (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                   |......................                                                     |  29%
+    ##   |                                                                                 |.....................                                                    |  29%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |..........................                                                 |  35%
+    ##   |                                                                                 |..........................                                               |  35%
     ## label: pander_settings (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                   |...............................                                            |  41%
+    ##   |                                                                                 |..............................                                           |  41%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |...................................                                        |  47%
+    ##   |                                                                                 |..................................                                       |  47%
     ## label: caption_counters (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                   |........................................                                   |  53%
+    ##   |                                                                                 |.......................................                                  |  53%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |............................................                               |  59%
+    ##   |                                                                                 |...........................................                              |  59%
     ## label: catch_table
-    ##   |                                                                                   |.................................................                          |  65%
+    ##   |                                                                                 |...............................................                          |  65%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |.....................................................                      |  71%
+    ##   |                                                                                 |....................................................                     |  71%
     ## label: mohns
-    ##   |                                                                                   |.........................................................                  |  76%
+    ##   |                                                                                 |........................................................                 |  76%
     ##    inline R code fragments
     ## 
-    ##   |                                                                                   |..............................................................             |  82%
+    ##   |                                                                                 |............................................................             |  82%
     ## label: retro_plot (with options) 
     ## List of 1
     ##  $ fig.cap: symbol cap_in
     ## 
-    ##   |                                                                                   |..................................................................         |  88%
+    ##   |                                                                                 |................................................................         |  88%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |.......................................................................    |  94%
+    ##   |                                                                                 |.....................................................................    |  94%
     ## label: catch_plot (with options) 
     ## List of 1
     ##  $ fig.cap: symbol cap_in
     ## 
-    ##   |                                                                                   |...........................................................................| 100%
+    ##   |                                                                                 |.........................................................................| 100%
     ##   ordinary text without R code
 
     ## output file: report.knit.md
@@ -900,77 +904,77 @@ sourceTAF("report")
     ## 
     ## processing file: report.Rmd
 
-    ##   |                                                                                   |                                                                           |   0%  |                                                                                   |....                                                                       |   6%
+    ##   |                                                                                 |                                                                         |   0%  |                                                                                 |....                                                                     |   6%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |.........                                                                  |  12%
+    ##   |                                                                                 |.........                                                                |  12%
     ## label: libraries (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                   |.............                                                              |  18%
+    ##   |                                                                                 |.............                                                            |  18%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |..................                                                         |  24%
+    ##   |                                                                                 |.................                                                        |  24%
     ## label: chunk_setup (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                   |......................                                                     |  29%
+    ##   |                                                                                 |.....................                                                    |  29%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |..........................                                                 |  35%
+    ##   |                                                                                 |..........................                                               |  35%
     ## label: pander_settings (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                   |...............................                                            |  41%
+    ##   |                                                                                 |..............................                                           |  41%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |...................................                                        |  47%
+    ##   |                                                                                 |..................................                                       |  47%
     ## label: caption_counters (with options) 
     ## List of 1
     ##  $ include: logi FALSE
     ## 
-    ##   |                                                                                   |........................................                                   |  53%
+    ##   |                                                                                 |.......................................                                  |  53%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |............................................                               |  59%
+    ##   |                                                                                 |...........................................                              |  59%
     ## label: catch_table
-    ##   |                                                                                   |.................................................                          |  65%
+    ##   |                                                                                 |...............................................                          |  65%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |.....................................................                      |  71%
+    ##   |                                                                                 |....................................................                     |  71%
     ## label: mohns
-    ##   |                                                                                   |.........................................................                  |  76%
+    ##   |                                                                                 |........................................................                 |  76%
     ##    inline R code fragments
     ## 
-    ##   |                                                                                   |..............................................................             |  82%
+    ##   |                                                                                 |............................................................             |  82%
     ## label: retro_plot (with options) 
     ## List of 1
     ##  $ fig.cap: symbol cap_in
     ## 
-    ##   |                                                                                   |..................................................................         |  88%
+    ##   |                                                                                 |................................................................         |  88%
     ##   ordinary text without R code
     ## 
-    ##   |                                                                                   |.......................................................................    |  94%
+    ##   |                                                                                 |.....................................................................    |  94%
     ## label: catch_plot (with options) 
     ## List of 1
     ##  $ fig.cap: symbol cap_in
     ## 
-    ##   |                                                                                   |...........................................................................| 100%
+    ##   |                                                                                 |.........................................................................| 100%
     ##   ordinary text without R code
 
     ## output file: report.knit.md
 
-    ## "C:/Users/colin/AppData/Local/CONTIN~1/MINICO~1/Library/bin/pandoc" +RTS -K512m -RTS report.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output report.html --lua-filter "D:\R\win-library\4.2\rmarkdown\rmarkdown\lua\pagebreak.lua" --lua-filter "D:\R\win-library\4.2\rmarkdown\rmarkdown\lua\latex-div.lua" --self-contained --variable bs3=TRUE --section-divs --template "D:\R\win-library\4.2\rmarkdown\rmd\h\default.html" --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable "mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" --include-in-header "C:\Users\colin\AppData\Local\Temp\RtmpcHh2fL\rmarkdown-str521c3c6642bf.html" --filter "C:/Users/colin/AppData/Local/CONTIN~1/MINICO~1/Library/bin/pandoc-citeproc.exe"
+    ## "C:/Users/colin/AppData/Local/CONTIN~1/MINICO~1/Library/bin/pandoc" +RTS -K512m -RTS report.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output report.html --lua-filter "D:\R\win-library\4.2\rmarkdown\rmarkdown\lua\pagebreak.lua" --lua-filter "D:\R\win-library\4.2\rmarkdown\rmarkdown\lua\latex-div.lua" --self-contained --variable bs3=TRUE --section-divs --template "D:\R\win-library\4.2\rmarkdown\rmd\h\default.html" --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable "mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" --include-in-header "C:\Users\colin\AppData\Local\Temp\RtmpK0KUVr\rmarkdown-str582c48d41d4.html" --filter "C:/Users/colin/AppData/Local/CONTIN~1/MINICO~1/Library/bin/pandoc-citeproc.exe"
 
     ## 
     ## Output created: report.html
 
-    ## [12:58:21]   report_doc.R done
+    ## [14:12:50]   report_doc.R done
 
-    ## [12:58:21]   report.R done
+    ## [14:12:50]   report.R done
 
 your completed project should now look like this:
 
@@ -1005,10 +1009,11 @@ your completed project should now look like this:
   ¦   ¦--datage.csv             
   ¦   ¦--landfrac.csv           
   ¦   ¦--latage.csv             
-  ¦   ¦--maturity.csv           
   ¦   ¦--natmort.csv            
   ¦   ¦--propf.csv              
   ¦   ¦--propm.csv              
+  ¦   ¦--survey_spring.csv      
+  ¦   ¦--survey_summer.csv      
   ¦   ¦--wcatch.csv             
   ¦   ¦--wdiscards.csv          
   ¦   ¦--wlandings.csv          
