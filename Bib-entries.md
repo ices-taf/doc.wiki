@@ -4,13 +4,13 @@ data records](Example-data-records).
 
 ## In this guide
 
-  - [General format](#general-format)
-  - [Source field](#source-field)
-  - [Model settings](#model-settings)
-  - [Software version](#software-version)
-  - [Multiple URLs](#multiple-urls)
-  - [Dir field](#dir-field)
-  - [Summary](#summary)
+-   [General format](#general-format)
+-   [Source field](#source-field)
+-   [Model settings](#model-settings)
+-   [Software version](#software-version)
+-   [Multiple URLs](#multiple-urls)
+-   [Dir field](#dir-field)
+-   [Summary](#summary)
 
 ## General format
 
@@ -50,8 +50,8 @@ be automatically recorded on the TAF server.
 The special value `source = {file}` means that the key, in this case
 `PLE7DFleet_2016.txt`, is the name of the file located inside
 `bootstrap/initial/data`. This file shorthand notation is equivalent to
-specifying the relative path: `source =
-{initial/data/PLE7DFleet_2016.txt}`.
+specifying the relative path:
+`source = {initial/data/PLE7DFleet_2016.txt}`.
 
 The source field specifies where data or software originate from. The
 following types of values can be used in the source field:
@@ -59,8 +59,8 @@ following types of values can be used in the source field:
 1.  GitHub reference of the form `owner/repo[/subdir]@ref`, identifying
     a specific version of GitHub resource, such as an R package. A fixed
     reference such as a tag, release, or SHA-1 hash is recommended.
-    Branch names, such as `master`, are pointers that are subject to
-    change, and are therefore not reliable as long-term references.
+    Branch names, such as `main`, are pointers that are subject to
+    change and therefore not reliable as long-term references.
 
 2.  URL starting with `http://`, `https://`, or `ftp://`, identifying a
     file to download.
