@@ -155,9 +155,9 @@ source code was last modified:
 
 ## Multiple URLs
 
-The source field can specify multiple URLs to download, separated by newlines.
-To shorten the source entries, the *prefix* field can be useful to specify a
-prefix that is common for all source entries.
+The source field can specify multiple URLs to download, separated by commas (and
+optionally newlines). To shorten the source entries, the *prefix* field can be
+useful to specify a prefix that is common for all source entries.
 
 ## Dir field
 

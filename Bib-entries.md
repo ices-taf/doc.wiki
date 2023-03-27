@@ -4,13 +4,13 @@ data records](Example-data-records).
 
 ## In this guide
 
--   [General format](#general-format)
--   [Source field](#source-field)
--   [Model settings](#model-settings)
--   [Software version](#software-version)
--   [Multiple URLs](#multiple-urls)
--   [Dir field](#dir-field)
--   [Summary](#summary)
+  - [General format](#general-format)
+  - [Source field](#source-field)
+  - [Model settings](#model-settings)
+  - [Software version](#software-version)
+  - [Multiple URLs](#multiple-urls)
+  - [Dir field](#dir-field)
+  - [Summary](#summary)
 
 ## General format
 
@@ -50,8 +50,8 @@ be automatically recorded on the TAF server.
 The special value `source = {file}` means that the key, in this case
 `PLE7DFleet_2016.txt`, is the name of the file located inside
 `bootstrap/initial/data`. This file shorthand notation is equivalent to
-specifying the relative path:
-`source = {initial/data/PLE7DFleet_2016.txt}`.
+specifying the relative path: `source =
+{initial/data/PLE7DFleet_2016.txt}`.
 
 The source field specifies where data or software originate from. The
 following types of values can be used in the source field:
@@ -158,8 +158,9 @@ used, along with the date when the source code was last modified:
 ## Multiple URLs
 
 The source field can specify multiple URLs to download, separated by
-newlines. To shorten the source entries, the *prefix* field can be
-useful to specify a prefix that is common for all source entries.
+commas (and optionally newlines). To shorten the source entries, the
+*prefix* field can be useful to specify a prefix that is common for all
+source entries.
 
 ## Dir field
 
