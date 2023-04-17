@@ -49,6 +49,16 @@ printDir(tafdir)
 
 And the figures that were produced are:
 
-```{r pressure, echo=FALSE, fig.cap="A caption", out.width = '90%'}
-knitr::include_graphics(file.path(tafdir, "report/figures/rfb_b.png"))
+```{r plots, echo=FALSE, results="asis"}
+figs <-
+  file.path(tafdir, "report",
+    list.files(file.path(tafdir, "report"), pattern = "*.png", recursive = TRUE)
+  )
+
+cp(figs, "img")
+cat(paste("(", file.path("img", basename(figs)), ")", sep = ""), sep = "\n\n")
+```
+
+```{r clean, echo=FALSE}
+unlink(tafdir, recursive = TRUE)
 ```
