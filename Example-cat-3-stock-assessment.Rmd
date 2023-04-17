@@ -46,8 +46,11 @@ x <- capture.output(run.analysis(tafdir))
 printDir(tafdir)
 ```
 
+And the figures that were produced are:
 
-[cat-3-example-report/rfb_b.png]
+```{r pressure, echo=FALSE, fig.cap="A caption", out.width = '90%'}
+knitr::include_graphics(file.path(tafdir, "report/figures/rfb_b.png"))
+```
 
 
 ```{r, echo = FALSE}

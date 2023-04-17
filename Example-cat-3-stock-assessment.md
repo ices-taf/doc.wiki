@@ -176,4 +176,13 @@ The final project should look like this:
   °--report.R                                         
 ```
 
-\[cat-3-example-report/rfb_b.png\]
+And the figures that were produced are:
+
+<div class="figure">
+
+<img src="cat-3-example/report/figures/rfb_b.png" alt="A caption" width="90%" />
+<p class="caption">
+A caption
+</p>
+
+</div>
