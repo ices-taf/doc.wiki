@@ -1,0 +1,52 @@
+---
+output: github_document
+---
+
+```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
+source("R/utilities.R")
+```
+
+See also:
+[Getting set up](Getting-set-up),
+[Running a TAF analysis](Running-a-TAF-analysis),
+[Creating TAF datasets](Creating-TAF-datasets).
+
+This page was based on using the `icesTAF` package version ```r packageVersion("icesTAF")```
+dated ```r packageDate("icesTAF")```.
+
+The resulting TAF analysis created from this example is
+on GitHub: [github.com/ices-taf-dev/ices_cat_3_template](https://github.com/ices-taf-dev/ices_cat_3_template),
+if you dont want to build up the code yourself by following the example, you can skip to the end
+and run on your computer by downloading the complete code and running it like this:
+
+```{r, eval = FALSE}
+# get code
+run_dir <- download.analysis("ices-taf-dev/ices_cat_3_template")
+# view downloaded code
+browseURL(run_dir)
+
+# run analysis
+run.analysis(run_dir)
+# view result
+browseURL(run_dir)
+```
+
+The final project should look like this:
+
+```{r, message=FALSE, echo=FALSE}
+run_dir <- download.analysis("ices-taf-dev/ices_cat_3_template")
+tafdir <- "cat-3-example"
+mkdir(tafdir)
+cp(file.path(run_dir, "*"), tafdir)
+x <- capture.output(run.analysis(tafdir))
+```
+
+
+```{r, echo = FALSE, results="asis"}
+printDir(tafdir)
+```
+
+
+```{r, echo = FALSE}
+unlink(tafdir, recursive = TRUE)
+```
