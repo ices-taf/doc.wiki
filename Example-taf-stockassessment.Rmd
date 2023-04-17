@@ -7,23 +7,29 @@ source("R/utilities.R")
 ```
 
 See also:
-[Getting set up](Getting-set-up), 
+[Getting set up](Getting-set-up),
 [Running a TAF analysis](Running-a-TAF-analysis),
 [Creating TAF datasets](Creating-TAF-datasets).
 
 This page was based on using the `icesTAF` package version ```r packageVersion("icesTAF")```
-dated ```r packageDate("icesTAF")```.  
+dated ```r packageDate("icesTAF")```.
 
-This example requires a package to be installed that is not on CRAN. Please ensure you have the
+This example requires packages to be installed that is not on CRAN. Please ensure you have the
 package `stockasessment` by running
 ```{r, eval = FALSE}
 # Download and install stockassessment in R
 install.packages("stockassessment", repos = "https://fishfollower.r-universe.dev")
 ```
+and the `FLfse` package by running
+```{r, eval = FALSE}
+# Download and install stockassessment in R
+install.packages("FLfse", repos = "https://ices-tools-prod.r-universe.dev")
+```
 
-The resulting TAF analysis created from this example is 
+
+The resulting TAF analysis created from this example is
 on GitHub: [github.com/ices-taf-dev/wiki-example-stockassessment](https://github.com/ices-taf-dev/wiki-example-stockassessment),
-if you dont want to build up the code yourself by following the example, you can skip to the end 
+if you dont want to build up the code yourself by following the example, you can skip to the end
 and run on your computer by downloading the complete code and running it like this:
 
 ```{r, eval = FALSE}
@@ -50,8 +56,8 @@ browseURL(run_dir)
 ## Creating an empty stockassessment.org TAF project
 
 First we create an empty TAF project set up with a bootstrap section for a stock assessment
-created on stock [stockassessment.org/](https://stockassessment.org/), and in this case we will 
-call it `example-4` and choose the run called: `WBCod_2021_cand01`, and then moving our working 
+created on stock [stockassessment.org/](https://stockassessment.org/), and in this case we will
+call it `example-4` and choose the run called: `WBCod_2021_cand01`, and then moving our working
 directory to this folder. We do this by running
 
 ```{r, echo=-3}
@@ -98,10 +104,10 @@ processing. This could be (among other things):
 
 The `data.R` script should also write out input data into flat `.csv` files, so they are readable and reviewable by others.
 
-In this section we will build the script up in sections.  First we need to load the libraries and get the data required 
-for the script. It is good practice to write your analysis in several scripts with each script being as independent as 
+In this section we will build the script up in sections.  First we need to load the libraries and get the data required
+for the script. It is good practice to write your analysis in several scripts with each script being as independent as
 possible. This will allow you to return to your analysis and work on a specific section, and not worry too much about
-whether you have loaded the correct libraries and data.  So the first step is always to load libraries, then load the data 
+whether you have loaded the correct libraries and data.  So the first step is always to load libraries, then load the data
 required.
 
 It is also considered good practice to create (or ensure) that the output directory for the TAF section you are working in
@@ -239,7 +245,7 @@ printDir(tafdir)
 
 ## Running a model
 
-Although in this example the model has already been run elsewhere, we can still choose to rerun the 
+Although in this example the model has already been run elsewhere, we can still choose to rerun the
 model or even conduct further analyses. Here we load the model from the `bootstrap/data` folder and
 run a retrospective analysis. then save the results in the model folder.
 
@@ -297,7 +303,7 @@ printDir(tafdir)
 
 ## Writing TAF tables
 
-In the output section we take the model and any aditional analyses and create human readable, but 
+In the output section we take the model and any aditional analyses and create human readable, but
 full precision, outputs. This is much like the data section, but we are dealing with model outputs.
 
 ```{r, eval=FALSE}
@@ -362,11 +368,11 @@ your project should now look like this:
 printDir(tafdir)
 ```
 
-## Formatted output for reporting 
+## Formatted output for reporting
 
-It is often of use to split up the reporting into several scripts. This can be done in any section, 
+It is often of use to split up the reporting into several scripts. This can be done in any section,
 but is most common in the report section.  Do do this, you create scripts called `report_*.R` and
-your `report.R` script becomes a like a recipe, that sources each relavent script in turn.  In this 
+your `report.R` script becomes a like a recipe, that sources each relavent script in turn.  In this
 example we are going to make three seperate scripts, and an R markdown script to create a report:
 
 * report_plots.R
@@ -388,7 +394,7 @@ sourceTAF("report_tables.R")
 sourceTAF("report_doc.R")
 ```
 
-The contents of these scripts are very much incomplete and are here just to serve as an example. A 
+The contents of these scripts are very much incomplete and are here just to serve as an example. A
 simple example of the `report_plots.R` script is:
 
 ```{r, eval=FALSE}
