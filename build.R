@@ -18,6 +18,7 @@ rmarkdown::render("Example-datasets-2.Rmd")
 rmarkdown::render("Example-taf-scripts-1.Rmd")
 rmarkdown::render("Example-taf-stockassessment.Rmd")
 rmarkdown::render("Example-cat-3-stock-assessment.Rmd")
+rmarkdown::render("Example-cat-5-stock-assessment.Rmd")
 
 
 ## resources

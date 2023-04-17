@@ -18,5 +18,9 @@ Suggested pages to begin with:
 - [Example datasets 1](Example-datasets-1)
 - [Example datasets 2](Example-datasets-2)
 - [Example TAF scripts 1](Example-taf-scripts-1)
+
+## Stock assessment templates
+
 - [Example Cat 3 TAF stockassessment](Example-cat-3-stock-assessment)
+- [Example Cat 5 TAF stockassessment](Example-cat-5-stock-assessment)
 - [Example TAF stockassessment](Example-taf-stockassessment)
