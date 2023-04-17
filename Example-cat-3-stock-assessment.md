@@ -178,14 +178,14 @@ The final project should look like this:
 
 And the figures that were produced are:
 
-(img/rfb_b.png)
+![](img/rfb_b.png)
 
-(img/rfb_f.png)
+![](img/rfb_f.png)
 
-(img/rfb_Lc.png)
+![](img/rfb_Lc.png)
 
-(img/rfb_Lmean.png)
+![](img/rfb_Lmean.png)
 
-(img/rfb_r.png)
+![](img/rfb_r.png)
 
-(img/rfb_rb.png)
+![](img/rfb_rb.png)
