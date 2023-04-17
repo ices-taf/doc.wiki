@@ -33,7 +33,7 @@ browseURL(run_dir)
 
 The final project should look like this:
 
-```{r, message=FALSE, echo=FALSE}
+```{r, message=FALSE, echo=FALSE, warning=FALSE}
 run_dir <- download.analysis("ices-taf-dev/ices_cat_3_template")
 tafdir <- "cat-3-example"
 mkdir(tafdir)
