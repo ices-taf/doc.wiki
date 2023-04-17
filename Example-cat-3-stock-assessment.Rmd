@@ -36,6 +36,7 @@ The final project should look like this:
 ```{r, message=FALSE, echo=FALSE, warning=FALSE}
 run_dir <- download.analysis("ices-taf-dev/ices_cat_3_template")
 tafdir <- "cat-3-example"
+if (dir.exists(tafdir)) unlink(tafdir, recursive = TRUE)
 mkdir(tafdir)
 cp(file.path(run_dir, "*"), tafdir)
 x <- capture.output(run.analysis(tafdir))
@@ -50,9 +51,4 @@ And the figures that were produced are:
 
 ```{r pressure, echo=FALSE, fig.cap="A caption", out.width = '90%'}
 knitr::include_graphics(file.path(tafdir, "report/figures/rfb_b.png"))
-```
-
-
-```{r, echo = FALSE}
-unlink(tafdir, recursive = TRUE)
 ```
