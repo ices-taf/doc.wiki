@@ -175,3 +175,5 @@ The final project should look like this:
   ¦       °--advice_table.txt                         
   °--report.R                                         
 ```
+
+\[cat-3-example-report/rfb_b.png\]

@@ -47,6 +47,9 @@ printDir(tafdir)
 ```
 
 
+[cat-3-example-report/rfb_b.png]
+
+
 ```{r, echo = FALSE}
 unlink(tafdir, recursive = TRUE)
 ```
