@@ -56,7 +56,7 @@ figs <-
   )
 
 cp(figs, "img")
-cat(paste("(", file.path("img", basename(figs)), ")", sep = ""), sep = "\n\n")
+cat(paste("![](", file.path("img", basename(figs)), ")", sep = ""), sep = "\n\n")
 ```
 
 ```{r clean, echo=FALSE}
