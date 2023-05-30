@@ -47,28 +47,15 @@ setwd("example-1")
 resulting in the following:
 
 ``` r
-                                     
- example-1                           
-  ¦--boot                            
-  ¦   ¦--data                        
-  ¦   ¦   ¦--HadSST.4.0.1.0_median.nc
-  ¦   ¦   ¦--my-collection           
-  ¦   ¦   ¦   ¦--cars.csv            
-  ¦   ¦   ¦   °--trees.csv           
-  ¦   ¦   ¦--ospar-areas             
-  ¦   ¦   °--trees.csv               
-  ¦   ¦--DATA.bib                    
-  ¦   ¦--initial                     
-  ¦   ¦   °--data                    
-  ¦   ¦       ¦--my-collection       
-  ¦   ¦       ¦   ¦--cars.csv        
-  ¦   ¦       ¦   °--trees.csv       
-  ¦   ¦       °--trees.csv           
-  ¦   °--ospar-areas.R               
-  ¦--data.R                          
-  ¦--model.R                         
-  ¦--output.R                        
-  °--report.R                        
+                 
+ example-1       
+  ¦--boot        
+  ¦   °--initial 
+  ¦       °--data
+  ¦--data.R      
+  ¦--model.R     
+  ¦--output.R    
+  °--report.R    
 ```
 
 ## Adding a local dataset
@@ -89,28 +76,16 @@ write.taf(trees, dir = "boot/initial/data")
 and now your project should look like this:
 
 ``` r
-                                     
- example-1                           
-  ¦--boot                            
-  ¦   ¦--data                        
-  ¦   ¦   ¦--HadSST.4.0.1.0_median.nc
-  ¦   ¦   ¦--my-collection           
-  ¦   ¦   ¦   ¦--cars.csv            
-  ¦   ¦   ¦   °--trees.csv           
-  ¦   ¦   ¦--ospar-areas             
-  ¦   ¦   °--trees.csv               
-  ¦   ¦--DATA.bib                    
-  ¦   ¦--initial                     
-  ¦   ¦   °--data                    
-  ¦   ¦       ¦--my-collection       
-  ¦   ¦       ¦   ¦--cars.csv        
-  ¦   ¦       ¦   °--trees.csv       
-  ¦   ¦       °--trees.csv           
-  ¦   °--ospar-areas.R               
-  ¦--data.R                          
-  ¦--model.R                         
-  ¦--output.R                        
-  °--report.R                        
+                          
+ example-1                
+  ¦--boot                 
+  ¦   °--initial          
+  ¦       °--data         
+  ¦           °--trees.csv
+  ¦--data.R               
+  ¦--model.R              
+  ¦--output.R             
+  °--report.R             
 ```
 
 The way TAF works, is that only data in `boot/data` are allowed to be
@@ -139,40 +114,30 @@ after running
 taf.boot()
 ```
 
-    ## [12:24:24] Boot procedure running...
-
-    ##   cleaned boot/data/HadSST.4.0.1.0_median.nc
-
-    ##   cleaned boot/data/my-collection
-
-    ##   cleaned boot/data/ospar-areas
+    ## [12:28:57] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:24:24] * trees.csv
+    ## [12:28:57] * trees.csv
 
-    ## [12:24:24] Boot procedure done
+    ## [12:28:57] Boot procedure done
 
 your project should now look like this:
 
 ``` r
-                              
- example-1                    
-  ¦--boot                     
-  ¦   ¦--data                 
-  ¦   ¦   °--trees.csv        
-  ¦   ¦--DATA.bib             
-  ¦   ¦--initial              
-  ¦   ¦   °--data             
-  ¦   ¦       ¦--my-collection
-  ¦   ¦       ¦   ¦--cars.csv 
-  ¦   ¦       ¦   °--trees.csv
-  ¦   ¦       °--trees.csv    
-  ¦   °--ospar-areas.R        
-  ¦--data.R                   
-  ¦--model.R                  
-  ¦--output.R                 
-  °--report.R                 
+                          
+ example-1                
+  ¦--boot                 
+  ¦   ¦--data             
+  ¦   ¦   °--trees.csv    
+  ¦   ¦--DATA.bib         
+  ¦   °--initial          
+  ¦       °--data         
+  ¦           °--trees.csv
+  ¦--data.R               
+  ¦--model.R              
+  ¦--output.R             
+  °--report.R             
 ```
 
 and you will have succesfully save, documented and imported (via running
@@ -203,13 +168,12 @@ and now your project should look like this:
   ¦   ¦--data                 
   ¦   ¦   °--trees.csv        
   ¦   ¦--DATA.bib             
-  ¦   ¦--initial              
-  ¦   ¦   °--data             
-  ¦   ¦       ¦--my-collection
-  ¦   ¦       ¦   ¦--cars.csv 
-  ¦   ¦       ¦   °--trees.csv
-  ¦   ¦       °--trees.csv    
-  ¦   °--ospar-areas.R        
+  ¦   °--initial              
+  ¦       °--data             
+  ¦           ¦--my-collection
+  ¦           ¦   ¦--cars.csv 
+  ¦           ¦   °--trees.csv
+  ¦           °--trees.csv    
   ¦--data.R                   
   ¦--model.R                  
   ¦--output.R                 
@@ -241,15 +205,15 @@ after running
 taf.boot()
 ```
 
-    ## [12:24:24] Boot procedure running...
+    ## [12:28:57] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:24:24] * trees.csv
+    ## [12:28:57] * trees.csv
 
-    ## [12:24:24] * my-collection
+    ## [12:28:57] * my-collection
 
-    ## [12:24:24] Boot procedure done
+    ## [12:28:57] Boot procedure done
 
 your project should now look like this:
 
@@ -263,13 +227,12 @@ your project should now look like this:
   ¦   ¦   ¦   °--trees.csv    
   ¦   ¦   °--trees.csv        
   ¦   ¦--DATA.bib             
-  ¦   ¦--initial              
-  ¦   ¦   °--data             
-  ¦   ¦       ¦--my-collection
-  ¦   ¦       ¦   ¦--cars.csv 
-  ¦   ¦       ¦   °--trees.csv
-  ¦   ¦       °--trees.csv    
-  ¦   °--ospar-areas.R        
+  ¦   °--initial              
+  ¦       °--data             
+  ¦           ¦--my-collection
+  ¦           ¦   ¦--cars.csv 
+  ¦           ¦   °--trees.csv
+  ¦           °--trees.csv    
   ¦--data.R                   
   ¦--model.R                  
   ¦--output.R                 
@@ -315,17 +278,17 @@ after running
 taf.boot()
 ```
 
-    ## [12:24:25] Boot procedure running...
+    ## [12:28:57] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:24:25] * trees.csv
+    ## [12:28:57] * trees.csv
 
-    ## [12:24:25] * my-collection
+    ## [12:28:57] * my-collection
 
-    ## [12:24:25] * HadSST.4.0.1.0_median.nc
+    ## [12:28:57] * HadSST.4.0.1.0_median.nc
 
-    ## [12:24:25] Boot procedure done
+    ## [12:28:58] Boot procedure done
 
 your project should now look like this:
 
@@ -340,13 +303,12 @@ your project should now look like this:
   ¦   ¦   ¦   °--trees.csv           
   ¦   ¦   °--trees.csv               
   ¦   ¦--DATA.bib                    
-  ¦   ¦--initial                     
-  ¦   ¦   °--data                    
-  ¦   ¦       ¦--my-collection       
-  ¦   ¦       ¦   ¦--cars.csv        
-  ¦   ¦       ¦   °--trees.csv       
-  ¦   ¦       °--trees.csv           
-  ¦   °--ospar-areas.R               
+  ¦   °--initial                     
+  ¦       °--data                    
+  ¦           ¦--my-collection       
+  ¦           ¦   ¦--cars.csv        
+  ¦           ¦   °--trees.csv       
+  ¦           °--trees.csv           
   ¦--data.R                          
   ¦--model.R                         
   ¦--output.R                        
@@ -440,25 +402,22 @@ and after running
 taf.boot()
 ```
 
-    ## [12:24:25] Boot procedure running...
+    ## [12:28:58] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:24:25] * trees.csv
+    ## [12:28:58] * trees.csv
 
-    ## [12:24:25] * my-collection
+    ## [12:28:58] * my-collection
 
-    ## [12:24:25] * HadSST.4.0.1.0_median.nc
+    ## [12:28:58] * HadSST.4.0.1.0_median.nc
 
     ##   Skipping download of 'HadSST.4.0.1.0_median.nc' (already in place).
 
-    ## [12:24:25] * ospar-areas
-
-    ## Linking to GEOS 3.9.3, GDAL 3.5.2, PROJ 8.2.1; sf_use_s2() is TRUE
+    ## [12:28:58] * ospar-areas
 
     ## Reading layer `OSPAR_subregions_20160418_3857' from data source 
-    ##   `D:\TAF\templates-examples\doc.wiki\example-1\boot\data\ospar-areas\OSPAR_subregions_20160418_3857.shp' 
-    ##   using driver `ESRI Shapefile'
+    ##   `D:\TAF\templates-examples\doc.wiki\example-1\boot\data\ospar-areas\OSPAR_subregions_20160418_3857.shp' using driver `ESRI Shapefile'
     ## Simple feature collection with 50 features and 4 fields
     ## Geometry type: MULTIPOLYGON
     ## Dimension:     XY
@@ -468,7 +427,7 @@ taf.boot()
     ## options:        GEOMETRY=AS_WKT 
     ## Writing 50 features with 4 fields and geometry type Multi Polygon.
 
-    ## [12:24:29] Boot procedure done
+    ## [12:29:01] Boot procedure done
 
 your project should now look like this:
 
