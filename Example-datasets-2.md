@@ -52,32 +52,15 @@ setwd("example-2")
 resulting in the following:
 
 ``` r
-                           
- example-2                 
-  ¦--boot                  
-  ¦   ¦--data              
-  ¦   ¦   ¦--sam_data      
-  ¦   ¦   ¦   ¦--cn.dat    
-  ¦   ¦   ¦   ¦--cw.dat    
-  ¦   ¦   ¦   ¦--dw.dat    
-  ¦   ¦   ¦   ¦--lf.dat    
-  ¦   ¦   ¦   ¦--lw.dat    
-  ¦   ¦   ¦   ¦--mo.dat    
-  ¦   ¦   ¦   ¦--nm.dat    
-  ¦   ¦   ¦   ¦--pf.dat    
-  ¦   ¦   ¦   ¦--pm.dat    
-  ¦   ¦   ¦   ¦--survey.dat
-  ¦   ¦   ¦   °--sw.dat    
-  ¦   ¦   °--sam_fit       
-  ¦   ¦--DATA.bib          
-  ¦   ¦--initial           
-  ¦   ¦   °--data          
-  ¦   ¦--sam_data.R        
-  ¦   °--sam_fit.R         
-  ¦--data.R                
-  ¦--model.R               
-  ¦--output.R              
-  °--report.R              
+                 
+ example-2       
+  ¦--boot        
+  ¦   °--initial 
+  ¦       °--data
+  ¦--data.R      
+  ¦--model.R     
+  ¦--output.R    
+  °--report.R    
 ```
 
 ## Adding SAM input data via a boot script
@@ -104,32 +87,16 @@ save(fit, file = "fit.rData")
 bootsrap scripts such as this one, goes in the `boot` folder:
 
 ``` r
-                           
- example-2                 
-  ¦--boot                  
-  ¦   ¦--data              
-  ¦   ¦   ¦--sam_data      
-  ¦   ¦   ¦   ¦--cn.dat    
-  ¦   ¦   ¦   ¦--cw.dat    
-  ¦   ¦   ¦   ¦--dw.dat    
-  ¦   ¦   ¦   ¦--lf.dat    
-  ¦   ¦   ¦   ¦--lw.dat    
-  ¦   ¦   ¦   ¦--mo.dat    
-  ¦   ¦   ¦   ¦--nm.dat    
-  ¦   ¦   ¦   ¦--pf.dat    
-  ¦   ¦   ¦   ¦--pm.dat    
-  ¦   ¦   ¦   ¦--survey.dat
-  ¦   ¦   ¦   °--sw.dat    
-  ¦   ¦   °--sam_fit       
-  ¦   ¦--DATA.bib          
-  ¦   ¦--initial           
-  ¦   ¦   °--data          
-  ¦   ¦--sam_data.R        
-  ¦   °--sam_fit.R         
-  ¦--data.R                
-  ¦--model.R               
-  ¦--output.R              
-  °--report.R              
+                  
+ example-2        
+  ¦--boot         
+  ¦   ¦--initial  
+  ¦   ¦   °--data 
+  ¦   °--sam_fit.R
+  ¦--data.R       
+  ¦--model.R      
+  ¦--output.R     
+  °--report.R     
 ```
 
 a second script to get the fitted model object is given below:
@@ -177,32 +144,18 @@ draft.data(
 resulting the project looking like this:
 
 ``` r
-                           
- example-2                 
-  ¦--boot                  
-  ¦   ¦--data              
-  ¦   ¦   ¦--sam_data      
-  ¦   ¦   ¦   ¦--cn.dat    
-  ¦   ¦   ¦   ¦--cw.dat    
-  ¦   ¦   ¦   ¦--dw.dat    
-  ¦   ¦   ¦   ¦--lf.dat    
-  ¦   ¦   ¦   ¦--lw.dat    
-  ¦   ¦   ¦   ¦--mo.dat    
-  ¦   ¦   ¦   ¦--nm.dat    
-  ¦   ¦   ¦   ¦--pf.dat    
-  ¦   ¦   ¦   ¦--pm.dat    
-  ¦   ¦   ¦   ¦--survey.dat
-  ¦   ¦   ¦   °--sw.dat    
-  ¦   ¦   °--sam_fit       
-  ¦   ¦--DATA.bib          
-  ¦   ¦--initial           
-  ¦   ¦   °--data          
-  ¦   ¦--sam_data.R        
-  ¦   °--sam_fit.R         
-  ¦--data.R                
-  ¦--model.R               
-  ¦--output.R              
-  °--report.R              
+                   
+ example-2         
+  ¦--boot          
+  ¦   ¦--DATA.bib  
+  ¦   ¦--initial   
+  ¦   ¦   °--data  
+  ¦   ¦--sam_data.R
+  ¦   °--sam_fit.R 
+  ¦--data.R        
+  ¦--model.R       
+  ¦--output.R      
+  °--report.R      
 ```
 
 and after running
@@ -211,17 +164,15 @@ and after running
 taf.boot()
 ```
 
-    ## [12:26:04] Boot procedure running...
+    ## [12:30:23] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:26:04] * sam_data
+    ## [12:30:23] * sam_data
 
-    ##   Skipping script 'sam_data.R' (directory contains files already).
+    ## [12:30:24] * sam_fit
 
-    ## [12:26:04] * sam_fit
-
-    ## [12:26:05] Boot procedure done
+    ## [12:30:25] Boot procedure done
 
 your project should now look like this:
 
