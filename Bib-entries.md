@@ -4,13 +4,13 @@ data records](Example-data-records).
 
 ## In this guide
 
-  - [General format](#general-format)
-  - [Source field](#source-field)
-  - [Model settings](#model-settings)
-  - [Software version](#software-version)
-  - [Multiple URLs](#multiple-urls)
-  - [Dir field](#dir-field)
-  - [Summary](#summary)
+- [General format](#general-format)
+- [Source field](#source-field)
+- [Model settings](#model-settings)
+- [Software version](#software-version)
+- [Multiple URLs](#multiple-urls)
+- [Dir field](#dir-field)
+- [Summary](#summary)
 
 ## General format
 
@@ -49,9 +49,9 @@ be automatically recorded on the TAF server.
 
 The special value `source = {file}` means that the key, in this case
 `PLE7DFleet_2016.txt`, is the name of the file located inside
-`bootstrap/initial/data`. This file shorthand notation is equivalent to
-specifying the relative path: `source =
-{initial/data/PLE7DFleet_2016.txt}`.
+`boot/initial/data`. This file shorthand notation is equivalent to
+specifying the relative path:
+`source = {initial/data/PLE7DFleet_2016.txt}`.
 
 The source field specifies where data or software originate from. The
 following types of values can be used in the source field:
@@ -65,10 +65,10 @@ following types of values can be used in the source field:
 2.  URL starting with `http://`, `https://`, or `ftp://`, identifying a
     file to download.
 
-3.  Special value `script`, indicating that a bootstrap script should be
-    run to fetch files from a web service. The metadata key is used both
-    to identify the script `bootstrap/key.R` and target directory
-    `bootstrap/data/key`.
+3.  Special value `script`, indicating that a boot script should be run
+    to fetch files from a web service. The metadata key is used both to
+    identify the script `boot/key.R` and target directory
+    `boot/data/key`.
 
 4.  Relative path starting with `initial`, identifying the location of a
     file or directory provided by the user.
@@ -79,7 +79,7 @@ following types of values can be used in the source field:
 ## Model settings
 
 Model settings can be stored in a file or folder inside
-`bootstrap/initial/data` and included as a simple `DATA.bib` entry, for
+`boot/initial/data` and included as a simple `DATA.bib` entry, for
 example:
 
 ``` bibtex
@@ -175,5 +175,5 @@ specifies multiple URLs.
 ## Summary
 
 In summary, the metadata are similar to bibliographic entries, with the
-important addition of source directives that guide the bootstrap
-procedure to set up data files and software.
+important addition of source directives that guide the boot procedure to
+set up data files and software.

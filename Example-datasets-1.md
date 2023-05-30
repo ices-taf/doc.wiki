@@ -3,8 +3,8 @@ See also: [Creating TAF datasets](Creating-TAF-datasets), [Bib
 entries](Bib-entries), [Example data records (bib
 entries)](Example-data-records).
 
-This page was based on using the `icesTAF` package version `4.1.0` dated
-`2023-01-23`.
+This page was based on using the `icesTAF` package version `4.2.0` dated
+`2023-03-21`.
 
 The resulting TAF analysis created from this example is on GitHub:
 [github.com/ices-taf-dev/wiki-example-1](https://github.com/ices-taf-dev/wiki-example-1),
@@ -26,13 +26,12 @@ browseURL(run_dir)
 
 ## In this guide
 
-  - [Creating an empty TAF project](#creating-an-empty-TAF-project)
-  - [Adding a local dataset](#adding-a-local-dataset)
-  - [Adding a local collection of data
-    files](#adding-a-local-collection-of-data-files)
-  - [Adding a file from a URL](#adding-a-file-from-a-URL)
-  - [Adding data via a bootstrap
-    script](#adding-data-via-a-bootstrap-script)
+- [Creating an empty TAF project](#creating-an-empty-TAF-project)
+- [Adding a local dataset](#adding-a-local-dataset)
+- [Adding a local collection of data
+  files](#adding-a-local-collection-of-data-files)
+- [Adding a file from a URL](#adding-a-file-from-a-URL)
+- [Adding data via a boot script](#adding-data-via-a-boot-script)
 
 ## Creating an empty TAF project
 
@@ -48,22 +47,35 @@ setwd("example-1")
 resulting in the following:
 
 ``` r
-                 
- example-1       
-  ¦--bootstrap   
-  ¦   °--initial 
-  ¦       °--data
-  ¦--data.R      
-  ¦--model.R     
-  ¦--output.R    
-  °--report.R    
+                                     
+ example-1                           
+  ¦--boot                            
+  ¦   ¦--data                        
+  ¦   ¦   ¦--HadSST.4.0.1.0_median.nc
+  ¦   ¦   ¦--my-collection           
+  ¦   ¦   ¦   ¦--cars.csv            
+  ¦   ¦   ¦   °--trees.csv           
+  ¦   ¦   ¦--ospar-areas             
+  ¦   ¦   °--trees.csv               
+  ¦   ¦--DATA.bib                    
+  ¦   ¦--initial                     
+  ¦   ¦   °--data                    
+  ¦   ¦       ¦--my-collection       
+  ¦   ¦       ¦   ¦--cars.csv        
+  ¦   ¦       ¦   °--trees.csv       
+  ¦   ¦       °--trees.csv           
+  ¦   °--ospar-areas.R               
+  ¦--data.R                          
+  ¦--model.R                         
+  ¦--output.R                        
+  °--report.R                        
 ```
 
 ## Adding a local dataset
 
 First lets save or copy a file from somewhere else on our computer and
-put it into the `bootstrap\initial\data` folder. Remember, this is the
-place where you can bring in files that you are unable to get from other
+put it into the `boot\initial\data` folder. Remember, this is the place
+where you can bring in files that you are unable to get from other
 online sources, such as web services and urls.
 
 In this example we will use a dataset that comes shipped with R called
@@ -71,28 +83,40 @@ In this example we will use a dataset that comes shipped with R called
 
 ``` r
 data(trees)
-write.taf(trees, dir = "bootstrap/initial/data")
+write.taf(trees, dir = "boot/initial/data")
 ```
 
 and now your project should look like this:
 
 ``` r
-                          
- example-1                
-  ¦--bootstrap            
-  ¦   °--initial          
-  ¦       °--data         
-  ¦           °--trees.csv
-  ¦--data.R               
-  ¦--model.R              
-  ¦--output.R             
-  °--report.R             
+                                     
+ example-1                           
+  ¦--boot                            
+  ¦   ¦--data                        
+  ¦   ¦   ¦--HadSST.4.0.1.0_median.nc
+  ¦   ¦   ¦--my-collection           
+  ¦   ¦   ¦   ¦--cars.csv            
+  ¦   ¦   ¦   °--trees.csv           
+  ¦   ¦   ¦--ospar-areas             
+  ¦   ¦   °--trees.csv               
+  ¦   ¦--DATA.bib                    
+  ¦   ¦--initial                     
+  ¦   ¦   °--data                    
+  ¦   ¦       ¦--my-collection       
+  ¦   ¦       ¦   ¦--cars.csv        
+  ¦   ¦       ¦   °--trees.csv       
+  ¦   ¦       °--trees.csv           
+  ¦   °--ospar-areas.R               
+  ¦--data.R                          
+  ¦--model.R                         
+  ¦--output.R                        
+  °--report.R                        
 ```
 
-The way TAF works, is that only data in `bootstrap/data` are allowed to
-be used by the TAF scripts, and the way that the `bootstrap/data` folder
-is populated is by creating entries in a file called `DATA.bib`, and
-then running `taf.bootstrap()`.
+The way TAF works, is that only data in `boot/data` are allowed to be
+used by the TAF scripts, and the way that the `boot/data` folder is
+populated is by creating entries in a file called `DATA.bib`, and then
+running `taf.boot()`.
 
 We will create the `DATA.bib` file using the useful `draft.data()`
 function, and as we do so, will add some useful information to document
@@ -112,37 +136,47 @@ draft.data(
 after running
 
 ``` r
-taf.bootstrap()
+taf.boot()
 ```
 
-    ## [12:00:36] Boot procedure running...
+    ## [12:24:24] Boot procedure running...
+
+    ##   cleaned boot/data/HadSST.4.0.1.0_median.nc
+
+    ##   cleaned boot/data/my-collection
+
+    ##   cleaned boot/data/ospar-areas
 
     ## Processing DATA.bib
 
-    ## [12:00:36] * trees.csv
+    ## [12:24:24] * trees.csv
 
-    ## [12:00:36] Boot procedure done
+    ## [12:24:24] Boot procedure done
 
 your project should now look like this:
 
 ``` r
-                          
- example-1                
-  ¦--bootstrap            
-  ¦   ¦--data             
-  ¦   ¦   °--trees.csv    
-  ¦   ¦--DATA.bib         
-  ¦   °--initial          
-  ¦       °--data         
-  ¦           °--trees.csv
-  ¦--data.R               
-  ¦--model.R              
-  ¦--output.R             
-  °--report.R             
+                              
+ example-1                    
+  ¦--boot                     
+  ¦   ¦--data                 
+  ¦   ¦   °--trees.csv        
+  ¦   ¦--DATA.bib             
+  ¦   ¦--initial              
+  ¦   ¦   °--data             
+  ¦   ¦       ¦--my-collection
+  ¦   ¦       ¦   ¦--cars.csv 
+  ¦   ¦       ¦   °--trees.csv
+  ¦   ¦       °--trees.csv    
+  ¦   °--ospar-areas.R        
+  ¦--data.R                   
+  ¦--model.R                  
+  ¦--output.R                 
+  °--report.R                 
 ```
 
 and you will have succesfully save, documented and imported (via running
-`taf.bootstrap()`) a local dataset into your project.
+`taf.boot()`) a local dataset into your project.
 
 ## Adding a local collection of data files
 
@@ -154,10 +188,10 @@ you like, but the following code will create an example for you
 data(trees)
 data(cars)
 # make the directory we want to write to
-mkdir("bootstrap/initial/data/my-collection")
+mkdir("boot/initial/data/my-collection")
 # save files there
-write.taf(trees, dir = "bootstrap/initial/data/my-collection")
-write.taf(cars, dir = "bootstrap/initial/data/my-collection")
+write.taf(trees, dir = "boot/initial/data/my-collection")
+write.taf(cars, dir = "boot/initial/data/my-collection")
 ```
 
 and now your project should look like this:
@@ -165,16 +199,17 @@ and now your project should look like this:
 ``` r
                               
  example-1                    
-  ¦--bootstrap                
+  ¦--boot                     
   ¦   ¦--data                 
   ¦   ¦   °--trees.csv        
   ¦   ¦--DATA.bib             
-  ¦   °--initial              
-  ¦       °--data             
-  ¦           ¦--my-collection
-  ¦           ¦   ¦--cars.csv 
-  ¦           ¦   °--trees.csv
-  ¦           °--trees.csv    
+  ¦   ¦--initial              
+  ¦   ¦   °--data             
+  ¦   ¦       ¦--my-collection
+  ¦   ¦       ¦   ¦--cars.csv 
+  ¦   ¦       ¦   °--trees.csv
+  ¦   ¦       °--trees.csv    
+  ¦   °--ospar-areas.R        
   ¦--data.R                   
   ¦--model.R                  
   ¦--output.R                 
@@ -187,8 +222,6 @@ file, but this time there are two differences:
 1.  We are adding a new record, so we set `append = TRUE` as we want to
     add a record to an existing list of records.
 2.  We are adding a folder, so we set `source = "folder"`
-
-<!-- end list -->
 
 ``` r
 draft.data(
@@ -205,37 +238,38 @@ draft.data(
 after running
 
 ``` r
-taf.bootstrap()
+taf.boot()
 ```
 
-    ## [12:00:37] Boot procedure running...
+    ## [12:24:24] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:00:37] * trees.csv
+    ## [12:24:24] * trees.csv
 
-    ## [12:00:37] * my-collection
+    ## [12:24:24] * my-collection
 
-    ## [12:00:37] Boot procedure done
+    ## [12:24:24] Boot procedure done
 
 your project should now look like this:
 
 ``` r
                               
  example-1                    
-  ¦--bootstrap                
+  ¦--boot                     
   ¦   ¦--data                 
   ¦   ¦   ¦--my-collection    
   ¦   ¦   ¦   ¦--cars.csv     
   ¦   ¦   ¦   °--trees.csv    
   ¦   ¦   °--trees.csv        
   ¦   ¦--DATA.bib             
-  ¦   °--initial              
-  ¦       °--data             
-  ¦           ¦--my-collection
-  ¦           ¦   ¦--cars.csv 
-  ¦           ¦   °--trees.csv
-  ¦           °--trees.csv    
+  ¦   ¦--initial              
+  ¦   ¦   °--data             
+  ¦   ¦       ¦--my-collection
+  ¦   ¦       ¦   ¦--cars.csv 
+  ¦   ¦       ¦   °--trees.csv
+  ¦   ¦       °--trees.csv    
+  ¦   °--ospar-areas.R        
   ¦--data.R                   
   ¦--model.R                  
   ¦--output.R                 
@@ -243,17 +277,16 @@ your project should now look like this:
 ```
 
 and you will have succesfully save, documented and imported (via running
-`taf.bootstrap()`) a local dataset, and a local collection of data files
-into your project.
+`taf.boot()`) a local dataset, and a local collection of data files into
+your project.
 
 ## Adding a file from a URL
 
 So far we have been importing local datasets and files, and so the
-`bootstrap/initial/data` folder is identical to the `bootstrap/data`
-folder, and you may be wondering, ‘what is the point?’. An important
-purpose of this step is to add documentation to a dataset, to add
-provenance, so that every dataset in `bootstrap/data` has a coresponding
-record in `DATA.bib`.
+`boot/initial/data` folder is identical to the `boot/data` folder, and
+you may be wondering, ‘what is the point?’. An important purpose of this
+step is to add documentation to a dataset, to add provenance, so that
+every dataset in `boot/data` has a coresponding record in `DATA.bib`.
 
 But this step does not just copy files from one place to the other. It
 can also fetch data and files from other locations. In this example, we
@@ -279,27 +312,27 @@ draft.data(
 after running
 
 ``` r
-taf.bootstrap()
+taf.boot()
 ```
 
-    ## [12:00:37] Boot procedure running...
+    ## [12:24:25] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:00:37] * trees.csv
+    ## [12:24:25] * trees.csv
 
-    ## [12:00:37] * my-collection
+    ## [12:24:25] * my-collection
 
-    ## [12:00:37] * HadSST.4.0.1.0_median.nc
+    ## [12:24:25] * HadSST.4.0.1.0_median.nc
 
-    ## [12:00:39] Boot procedure done
+    ## [12:24:25] Boot procedure done
 
 your project should now look like this:
 
 ``` r
                                      
  example-1                           
-  ¦--bootstrap                       
+  ¦--boot                            
   ¦   ¦--data                        
   ¦   ¦   ¦--HadSST.4.0.1.0_median.nc
   ¦   ¦   ¦--my-collection           
@@ -307,12 +340,13 @@ your project should now look like this:
   ¦   ¦   ¦   °--trees.csv           
   ¦   ¦   °--trees.csv               
   ¦   ¦--DATA.bib                    
-  ¦   °--initial                     
-  ¦       °--data                    
-  ¦           ¦--my-collection       
-  ¦           ¦   ¦--cars.csv        
-  ¦           ¦   °--trees.csv       
-  ¦           °--trees.csv           
+  ¦   ¦--initial                     
+  ¦   ¦   °--data                    
+  ¦   ¦       ¦--my-collection       
+  ¦   ¦       ¦   ¦--cars.csv        
+  ¦   ¦       ¦   °--trees.csv       
+  ¦   ¦       °--trees.csv           
+  ¦   °--ospar-areas.R               
   ¦--data.R                          
   ¦--model.R                         
   ¦--output.R                        
@@ -320,11 +354,11 @@ your project should now look like this:
 ```
 
 and you will have succesfully downloaded, documented and imported (via
-running `taf.bootstrap()`) a dataset from a URL, and you will notice
-that the `bootstrap/data` folder now contains more than what is in
-`bootstrap/initial/data`.
+running `taf.boot()`) a dataset from a URL, and you will notice that the
+`boot/data` folder now contains more than what is in
+`boot/initial/data`.
 
-## Adding data via a bootstrap script
+## Adding data via a boot script
 
 Sometimes it is not possible to download a dataset from a single url,
 and it requires multiple steps to fetch and process data from an online
@@ -355,16 +389,16 @@ st_write(
 
 unlink(dir(pattern = "OSPAR_subregions_20160418_3857"))
 ',
-  file = "bootstrap/ospar-areas.R"
+  file = "boot/ospar-areas.R"
 )
 ```
 
-bootsrap scripts such as this one, goes in the `bootstrap` folder,
+bootsrap scripts such as this one, goes in the `boot` folder,
 
 ``` r
                                      
  example-1                           
-  ¦--bootstrap                       
+  ¦--boot                            
   ¦   ¦--data                        
   ¦   ¦   ¦--HadSST.4.0.1.0_median.nc
   ¦   ¦   ¦--my-collection           
@@ -403,27 +437,28 @@ draft.data(
 and after running
 
 ``` r
-taf.bootstrap()
+taf.boot()
 ```
 
-    ## [12:00:40] Boot procedure running...
+    ## [12:24:25] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:00:40] * trees.csv
+    ## [12:24:25] * trees.csv
 
-    ## [12:00:40] * my-collection
+    ## [12:24:25] * my-collection
 
-    ## [12:00:40] * HadSST.4.0.1.0_median.nc
+    ## [12:24:25] * HadSST.4.0.1.0_median.nc
 
     ##   Skipping download of 'HadSST.4.0.1.0_median.nc' (already in place).
 
-    ## [12:00:40] * ospar-areas
+    ## [12:24:25] * ospar-areas
 
     ## Linking to GEOS 3.9.3, GDAL 3.5.2, PROJ 8.2.1; sf_use_s2() is TRUE
 
     ## Reading layer `OSPAR_subregions_20160418_3857' from data source 
-    ##   `D:\projects\git\ices-taf\other\doc.wiki\example-1\bootstrap\data\ospar-areas\OSPAR_subregions_20160418_3857.shp' using driver `ESRI Shapefile'
+    ##   `D:\TAF\templates-examples\doc.wiki\example-1\boot\data\ospar-areas\OSPAR_subregions_20160418_3857.shp' 
+    ##   using driver `ESRI Shapefile'
     ## Simple feature collection with 50 features and 4 fields
     ## Geometry type: MULTIPOLYGON
     ## Dimension:     XY
@@ -433,14 +468,14 @@ taf.bootstrap()
     ## options:        GEOMETRY=AS_WKT 
     ## Writing 50 features with 4 fields and geometry type Multi Polygon.
 
-    ## [12:00:47] Boot procedure done
+    ## [12:24:29] Boot procedure done
 
 your project should now look like this:
 
 ``` r
                                      
  example-1                           
-  ¦--bootstrap                       
+  ¦--boot                            
   ¦   ¦--data                        
   ¦   ¦   ¦--HadSST.4.0.1.0_median.nc
   ¦   ¦   ¦--my-collection           

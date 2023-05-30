@@ -3,8 +3,8 @@ See also: [Creating TAF datasets](Creating-TAF-datasets), [Bib
 entries](Bib-entries), [Example data records (bib
 entries)](Example-data-records).
 
-This page was based on using the `icesTAF` package version `4.1.0` dated
-`2023-01-23`.
+This page was based on using the `icesTAF` package version `4.2.0` dated
+`2023-03-21`.
 
 This example requires a package to be installed that is not on CRAN.
 Please ensure you have the package `stockasessment` by running
@@ -34,9 +34,9 @@ browseURL(run_dir)
 
 ## In this guide
 
-  - [Creating an empty TAF project](#creating-an-empty-TAF-project)
-  - [Adding SAM input data via a bootstrap
-    script](#adding-sam-input-data-via-a-bootstrap-script)
+- [Creating an empty TAF project](#creating-an-empty-TAF-project)
+- [Adding SAM input data via a boot
+  script](#adding-sam-input-data-via-a-boot-script)
 
 ## Creating an empty TAF project
 
@@ -52,23 +52,40 @@ setwd("example-2")
 resulting in the following:
 
 ``` r
-                 
- example-2       
-  ¦--bootstrap   
-  ¦   °--initial 
-  ¦       °--data
-  ¦--data.R      
-  ¦--model.R     
-  ¦--output.R    
-  °--report.R    
+                           
+ example-2                 
+  ¦--boot                  
+  ¦   ¦--data              
+  ¦   ¦   ¦--sam_data      
+  ¦   ¦   ¦   ¦--cn.dat    
+  ¦   ¦   ¦   ¦--cw.dat    
+  ¦   ¦   ¦   ¦--dw.dat    
+  ¦   ¦   ¦   ¦--lf.dat    
+  ¦   ¦   ¦   ¦--lw.dat    
+  ¦   ¦   ¦   ¦--mo.dat    
+  ¦   ¦   ¦   ¦--nm.dat    
+  ¦   ¦   ¦   ¦--pf.dat    
+  ¦   ¦   ¦   ¦--pm.dat    
+  ¦   ¦   ¦   ¦--survey.dat
+  ¦   ¦   ¦   °--sw.dat    
+  ¦   ¦   °--sam_fit       
+  ¦   ¦--DATA.bib          
+  ¦   ¦--initial           
+  ¦   ¦   °--data          
+  ¦   ¦--sam_data.R        
+  ¦   °--sam_fit.R         
+  ¦--data.R                
+  ¦--model.R               
+  ¦--output.R              
+  °--report.R              
 ```
 
-## Adding SAM input data via a bootstrap script
+## Adding SAM input data via a boot script
 
 Tso get the input data for a stock asseement run on
 [stockassessment.org/](https://stockassessment.org/), we can use a short
-script. It is provided here as code that will create the script for you
-- normally you would create these scripts yourself.
+script. It is provided here as code that will create the script for
+you - normally you would create these scripts yourself.
 
 ``` r
 cat('library(stockassessment)
@@ -80,23 +97,39 @@ fit <- fitfromweb("WBCod_2021_cand01")
 save(fit, file = "fit.rData")
 
 ',
-  file = "bootstrap/sam_fit.R"
+  file = "boot/sam_fit.R"
 )
 ```
 
-bootsrap scripts such as this one, goes in the `bootstrap` folder:
+bootsrap scripts such as this one, goes in the `boot` folder:
 
 ``` r
-                  
- example-2        
-  ¦--bootstrap    
-  ¦   ¦--initial  
-  ¦   ¦   °--data 
-  ¦   °--sam_fit.R
-  ¦--data.R       
-  ¦--model.R      
-  ¦--output.R     
-  °--report.R     
+                           
+ example-2                 
+  ¦--boot                  
+  ¦   ¦--data              
+  ¦   ¦   ¦--sam_data      
+  ¦   ¦   ¦   ¦--cn.dat    
+  ¦   ¦   ¦   ¦--cw.dat    
+  ¦   ¦   ¦   ¦--dw.dat    
+  ¦   ¦   ¦   ¦--lf.dat    
+  ¦   ¦   ¦   ¦--lw.dat    
+  ¦   ¦   ¦   ¦--mo.dat    
+  ¦   ¦   ¦   ¦--nm.dat    
+  ¦   ¦   ¦   ¦--pf.dat    
+  ¦   ¦   ¦   ¦--pm.dat    
+  ¦   ¦   ¦   ¦--survey.dat
+  ¦   ¦   ¦   °--sw.dat    
+  ¦   ¦   °--sam_fit       
+  ¦   ¦--DATA.bib          
+  ¦   ¦--initial           
+  ¦   ¦   °--data          
+  ¦   ¦--sam_data.R        
+  ¦   °--sam_fit.R         
+  ¦--data.R                
+  ¦--model.R               
+  ¦--output.R              
+  °--report.R              
 ```
 
 a second script to get the fitted model object is given below:
@@ -122,7 +155,7 @@ for (file in files) {
 }
 
 ',
-  file = "bootstrap/sam_data.R"
+  file = "boot/sam_data.R"
 )
 ```
 
@@ -144,42 +177,58 @@ draft.data(
 resulting the project looking like this:
 
 ``` r
-                   
- example-2         
-  ¦--bootstrap     
-  ¦   ¦--DATA.bib  
-  ¦   ¦--initial   
-  ¦   ¦   °--data  
-  ¦   ¦--sam_data.R
-  ¦   °--sam_fit.R 
-  ¦--data.R        
-  ¦--model.R       
-  ¦--output.R      
-  °--report.R      
+                           
+ example-2                 
+  ¦--boot                  
+  ¦   ¦--data              
+  ¦   ¦   ¦--sam_data      
+  ¦   ¦   ¦   ¦--cn.dat    
+  ¦   ¦   ¦   ¦--cw.dat    
+  ¦   ¦   ¦   ¦--dw.dat    
+  ¦   ¦   ¦   ¦--lf.dat    
+  ¦   ¦   ¦   ¦--lw.dat    
+  ¦   ¦   ¦   ¦--mo.dat    
+  ¦   ¦   ¦   ¦--nm.dat    
+  ¦   ¦   ¦   ¦--pf.dat    
+  ¦   ¦   ¦   ¦--pm.dat    
+  ¦   ¦   ¦   ¦--survey.dat
+  ¦   ¦   ¦   °--sw.dat    
+  ¦   ¦   °--sam_fit       
+  ¦   ¦--DATA.bib          
+  ¦   ¦--initial           
+  ¦   ¦   °--data          
+  ¦   ¦--sam_data.R        
+  ¦   °--sam_fit.R         
+  ¦--data.R                
+  ¦--model.R               
+  ¦--output.R              
+  °--report.R              
 ```
 
 and after running
 
 ``` r
-taf.bootstrap()
+taf.boot()
 ```
 
-    ## [12:02:19] Boot procedure running...
+    ## [12:26:04] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:02:19] * sam_data
+    ## [12:26:04] * sam_data
 
-    ## [12:02:20] * sam_fit
+    ##   Skipping script 'sam_data.R' (directory contains files already).
 
-    ## [12:02:23] Boot procedure done
+    ## [12:26:04] * sam_fit
+
+    ## [12:26:05] Boot procedure done
 
 your project should now look like this:
 
 ``` r
                            
  example-2                 
-  ¦--bootstrap             
+  ¦--boot                  
   ¦   ¦--data              
   ¦   ¦   ¦--sam_data      
   ¦   ¦   ¦   ¦--cn.dat    

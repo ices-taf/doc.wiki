@@ -2,23 +2,23 @@
 See also: [Bib entries](Bib-entries), [Example data
 records](Example-data-records).
 
-This page was based on using the `icesTAF` package version `4.1.0` dated
-`2023-01-22`.
+This page was based on using the `icesTAF` package version `4.2.0` dated
+`2023-03-21`.
 
 ## In this guide
 
-  - [Clone](#clone)
-  - [Make Skeleton](#make-skeleton)
-  - [Upload initial data](#upload-initial-data)
-      - [Upload files](#upload-files)
-      - [Make data available](#make-data-available-to-assessment)
+- [Clone](#clone)
+- [Make Skeleton](#make-skeleton)
+- [Upload initial data](#upload-initial-data)
+  - [Upload files](#upload-files)
+  - [Make data available](#make-data-available-to-assessment)
 
 ## Clone
 
 The first step is asking the ICES secratariat to create a repository for
 your stock. In this example we will work with North Sea cod:
-2019\_cod.27.47d20\_assessment in 2019 - the repository name for the
-assessment will be 2019\_cod.27.47d20\_assessment. When a new repository
+2019_cod.27.47d20_assessment in 2019 - the repository name for the
+assessment will be 2019_cod.27.47d20_assessment. When a new repository
 is created on GitHub you should clone the repository to your own
 computer. From here we will assume you have cloned the repository.
 
@@ -32,7 +32,7 @@ which creates the following structure in your working directory
 ``` r
                              
  2019_cod.27.47d20_assessment
-  ¦--bootstrap               
+  ¦--boot                    
   ¦   °--initial             
   ¦       °--data            
   ¦--data.R                  
@@ -60,13 +60,13 @@ like:
     2017,3466
     2018,2050
 
-Simply copy the file in to the `bootstrap/initial/data` folder. The
-directory structure will now look like this:
+Simply copy the file in to the `boot/initial/data` folder. The directory
+structure will now look like this:
 
 ``` r
                              
  2019_cod.27.47d20_assessment
-  ¦--bootstrap               
+  ¦--boot                    
   ¦   °--initial             
   ¦       °--data            
   ¦           °--catch.csv   
@@ -79,12 +79,12 @@ directory structure will now look like this:
 ### Make data available to assessment
 
 So far we have uploaded data into the intial data folder, but to make it
-available to the assessment it needs to be in the `bootstrap/data`
-folder, and the only way to do this is to create a file reference and
-then run the function
-[`taf.bootstrap`](https://rdrr.io/cran/icesTAF/man/taf.bootstrap.html).
-To reference the data we create a file called `DATA.bib` using the
-helper function
+available to the assessment it needs to be in the `boot/data` folder,
+and the only way to do this is to create a file reference and then run
+the function
+[`taf.boot`](https://rdrr.io/cran/icesTAF/man/taf.boot.html). To
+reference the data we create a file called `DATA.bib` using the helper
+function
 [`draft.data`](https://rdrr.io/cran/icesTAF/man/draft.data.html), and
 add a few fields:
 
@@ -118,13 +118,13 @@ draft.data(
 )
 ```
 
-Finally we run `taf.bootstrap()` to get the data into the
-`bootstrap/data` folder, leaving the directory tree looking like this:
+Finally we run `taf.boot()` to get the data into the `boot/data` folder,
+leaving the directory tree looking like this:
 
 ``` r
                              
  2019_cod.27.47d20_assessment
-  ¦--bootstrap               
+  ¦--boot                    
   ¦   ¦--data                
   ¦   ¦   °--catch.csv       
   ¦   ¦--DATA.bib            

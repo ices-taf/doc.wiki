@@ -1,19 +1,17 @@
 
 # Very quick guide to developing R packages
 
-time to work through: \~ 1hr
+time to work through: ~ 1hr
 
 ## reading list:
 
-  - main reference
-      - <https://r-pkgs.org/>
-  - documenting R packages using roxygen2
-      - <https://CRAN.R-project.org/package=roxygen2>
-      - <https://cran.r-project.org/web/packages/roxygen2/vignettes/roxygen2.html>
-  - some example packages:
-      - <https://github.com/ices-tools-prod>
-
-<!-- end list -->
+- main reference
+  - <https://r-pkgs.org/>
+- documenting R packages using roxygen2
+  - <https://CRAN.R-project.org/package=roxygen2>
+  - <https://cran.r-project.org/web/packages/roxygen2/vignettes/roxygen2.html>
+- some example packages:
+  - <https://github.com/ices-tools-prod>
 
 ``` r
 library(devtools)
@@ -24,6 +22,16 @@ library(devtools)
 ``` r
 library(usethis)
 library(git2r)
+```
+
+    ## 
+    ## Attaching package: 'git2r'
+
+    ## The following object is masked from 'package:dplyr':
+    ## 
+    ##     pull
+
+``` r
 # install_github("fledge-iot/fledge")
 library(fledge)
 unlink("myTest", recursive = TRUE)
@@ -59,13 +67,11 @@ git2r::commit(message = "add license")
 
 ### develop, document and check cycle
 
-  - create a new file, with the same name as the function
-  - code up the function
-  - add documentation
-  - create documentation
-  - check
-
-<!-- end list -->
+- create a new file, with the same name as the function
+- code up the function
+- add documentation
+- create documentation
+- check
 
 ``` r
 cat(
@@ -326,4 +332,4 @@ git2r::commits()
 
 ### ReadMe markdown file
 
-still to do\!
+still to do!

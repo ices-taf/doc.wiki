@@ -80,23 +80,23 @@ setwd(repoName)
 setwd("..")
 ```
 
-After you have created the script in the bootstrap folder called `icesareas.R`
+After you have created the script in the boot folder called `icesareas.R`
 the directory structure should look like this:
 
 ```{r write-script, results='asis', echo=FALSE}
-# save to bootstrap folder
+# save to boot folder
 setwd(repoName)
-cat(code, file = "bootstrap/icesareas.R", append = FALSE)
+cat(code, file = "boot/icesareas.R", append = FALSE)
 setwd("..")
 printDir(repoName)
 ```
 
-Now we can run  `r taflink("taf.bootstrap")` to process the script to download the
+Now we can run  `r taflink("taf.boot")` to process the script to download the
 process the zip file and now the directory structure will look like this
 
 ```{r process-script, echo=2, results='asis', message=FALSE}
 setwd(repoName)
-taf.bootstrap()
+taf.boot()
 setwd("..")
 printDir(repoName)
 ```
@@ -158,12 +158,12 @@ The directory structure should now look like this:
 printDir(repoName)
 ```
 
-Now we can run  `r taflink("taf.bootstrap")` to process the script to
+Now we can run  `r taflink("taf.boot")` to process the script to
 download the Word template file and now the directory structure will look like this
 
 ```{r process-word-template, echo=2, results='asis', message=FALSE}
 setwd(repoName)
-taf.bootstrap()
+taf.boot()
 setwd("..")
 printDir(repoName)
 ```

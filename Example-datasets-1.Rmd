@@ -12,11 +12,11 @@ See also:
 [Example data records (bib entries)](Example-data-records).
 
 This page was based on using the `icesTAF` package version ```r packageVersion("icesTAF")```
-dated ```r packageDate("icesTAF")```.  
+dated ```r packageDate("icesTAF")```.
 
-The resulting TAF analysis created from this example is 
+The resulting TAF analysis created from this example is
 on GitHub: [github.com/ices-taf-dev/wiki-example-1](https://github.com/ices-taf-dev/wiki-example-1),
-if you dont want to build up the code yourself by following the example, you can skip to the end 
+if you dont want to build up the code yourself by following the example, you can skip to the end
 and run on your computer by downloading the complete code and running it like this:
 
 ```{r, eval = FALSE}
@@ -38,7 +38,7 @@ browseURL(run_dir)
 * [Adding a local dataset](#adding-a-local-dataset)
 * [Adding a local collection of data files](#adding-a-local-collection-of-data-files)
 * [Adding a file from a URL](#adding-a-file-from-a-URL)
-* [Adding data via a bootstrap script](#adding-data-via-a-bootstrap-script)
+* [Adding data via a boot script](#adding-data-via-a-boot-script)
 
 ## Creating an empty TAF project
 
@@ -59,8 +59,8 @@ printDir(tafdir)
 
 ## Adding a local dataset
 
-First lets save or copy a file from somewhere else on our computer and put it into the 
-`bootstrap\initial\data` folder. Remember, this is the place where you can bring in files that you
+First lets save or copy a file from somewhere else on our computer and put it into the
+`boot\initial\data` folder. Remember, this is the place where you can bring in files that you
 are unable to get from other online sources, such as web services and urls.
 
 In this example we will use a dataset that comes shipped with R called `trees`, and save it as a
@@ -69,7 +69,7 @@ csv file.
 ```{r, echo=-1}
 setwd(tafdir)
 data(trees)
-write.taf(trees, dir = "bootstrap/initial/data")
+write.taf(trees, dir = "boot/initial/data")
 ```
 
 and now your project should look like this:
@@ -78,9 +78,9 @@ and now your project should look like this:
 printDir(tafdir)
 ```
 
-The way TAF works, is that only data in `bootstrap/data` are allowed to be used by the TAF scripts,
-and the way that the `bootstrap/data` folder is populated is by creating entries in a file called
-`DATA.bib`, and then running `taf.bootstrap()`.
+The way TAF works, is that only data in `boot/data` are allowed to be used by the TAF scripts,
+and the way that the `boot/data` folder is populated is by creating entries in a file called
+`DATA.bib`, and then running `taf.boot()`.
 
 We will create the `DATA.bib` file using the useful `draft.data()` function, and as we do so, will
 add some useful information to document the dataset we are importing:
@@ -100,7 +100,7 @@ draft.data(
 after running
 ```{r, echo = -1}
 setwd(tafdir)
-taf.bootstrap()
+taf.boot()
 ```
 your project should now look like this:
 
@@ -108,7 +108,7 @@ your project should now look like this:
 printDir(tafdir)
 ```
 
-and you will have succesfully save, documented and imported (via running `taf.bootstrap()`) a
+and you will have succesfully save, documented and imported (via running `taf.boot()`) a
 local dataset into your project.
 
 ## Adding a local collection of data files
@@ -122,10 +122,10 @@ setwd(tafdir)
 data(trees)
 data(cars)
 # make the directory we want to write to
-mkdir("bootstrap/initial/data/my-collection")
+mkdir("boot/initial/data/my-collection")
 # save files there
-write.taf(trees, dir = "bootstrap/initial/data/my-collection")
-write.taf(cars, dir = "bootstrap/initial/data/my-collection")
+write.taf(trees, dir = "boot/initial/data/my-collection")
+write.taf(cars, dir = "boot/initial/data/my-collection")
 ```
 
 and now your project should look like this:
@@ -157,7 +157,7 @@ draft.data(
 after running
 ```{r, echo = -1}
 setwd(tafdir)
-taf.bootstrap()
+taf.boot()
 ```
 your project should now look like this:
 
@@ -165,20 +165,20 @@ your project should now look like this:
 printDir(tafdir)
 ```
 
-and you will have succesfully save, documented and imported (via running `taf.bootstrap()`) a
+and you will have succesfully save, documented and imported (via running `taf.boot()`) a
 local dataset, and a local collection of data files into your project.
 
 
 ## Adding a file from a URL
 
-So far we have been importing local datasets and files, and so the `bootstrap/initial/data` folder
-is identical to the `bootstrap/data` folder, and you may be wondering, 'what is the point?'.  An 
-important purpose of this step is to add documentation to a dataset, to add provenance, so that 
-every dataset in `bootstrap/data` has a coresponding record in `DATA.bib`. 
+So far we have been importing local datasets and files, and so the `boot/initial/data` folder
+is identical to the `boot/data` folder, and you may be wondering, 'what is the point?'.  An
+important purpose of this step is to add documentation to a dataset, to add provenance, so that
+every dataset in `boot/data` has a coresponding record in `DATA.bib`.
 
 But this step does not just copy files from one place to the other. It can also fetch data and files
 from other locations. In this example, we get a file from an URL, in this case, a raster file
-of sea surface temperatures from the UK metoffice 
+of sea surface temperatures from the UK metoffice
 [www.metoffice.gov.uk/hadobs/hadsst4/](https://www.metoffice.gov.uk/hadobs/hadsst4/), and we can create
 the entry in the `DATA.bib` file, again using `draft.data()`.
 
@@ -199,7 +199,7 @@ draft.data(
 after running
 ```{r, echo = -1}
 setwd(tafdir)
-taf.bootstrap()
+taf.boot()
 ```
 your project should now look like this:
 
@@ -207,11 +207,11 @@ your project should now look like this:
 printDir(tafdir)
 ```
 
-and you will have succesfully downloaded, documented and imported (via running `taf.bootstrap()`) a
-dataset from a URL, and you will notice that the `bootstrap/data` folder now contains more than
-what is in `bootstrap/initial/data`.
+and you will have succesfully downloaded, documented and imported (via running `taf.boot()`) a
+dataset from a URL, and you will notice that the `boot/data` folder now contains more than
+what is in `boot/initial/data`.
 
-## Adding data via a bootstrap script
+## Adding data via a boot script
 
 Sometimes it is not possible to download a dataset from a single url, and it requires multiple
 steps to fetch and process data from an online source.  This is common with data accessed via
@@ -242,17 +242,17 @@ st_write(
 
 unlink(dir(pattern = "OSPAR_subregions_20160418_3857"))
 ',
-  file = "bootstrap/ospar-areas.R"
+  file = "boot/ospar-areas.R"
 )
 ```
 
-bootsrap scripts such as this one, goes in the `bootstrap` folder, 
+bootsrap scripts such as this one, goes in the `boot` folder,
 
 ```{r, echo = FALSE, results="asis"}
 printDir(tafdir)
 ```
 
-and are decsribed in more detail in [Bib entries](Bib-entries). We then document it and add an 
+and are decsribed in more detail in [Bib entries](Bib-entries). We then document it and add an
 entry to the `DATA.bib` however there are to differences to note:
 
 
@@ -271,7 +271,7 @@ draft.data(
 and after running
 ```{r, echo = -1}
 setwd(tafdir)
-taf.bootstrap()
+taf.boot()
 ```
 your project should now look like this:
 

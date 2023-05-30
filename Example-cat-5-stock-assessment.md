@@ -26,6 +26,9 @@ browseURL(run_dir)
 
 The final project should look like this:
 
+    ## Error in stockInfo(StockCode = "san.sa.6", AssessmentYear = 2019, ContactPerson = "sarahlmillar@ices.dk",  : 
+    ##   argument "StockCategory" is missing, with no default
+
 ``` r
                                                  
  cat-5-example                                   
@@ -41,9 +44,6 @@ The final project should look like this:
   ¦   °--summary_catch.csv                       
   ¦--data.R                                      
   ¦--output                                      
-  ¦   ¦--sag_fishdata.csv                        
-  ¦   ¦--sag_info.csv                            
-  ¦   °--sag_upload.xml                          
   ¦--output.R                                    
   ¦--report                                      
   ¦   ¦--catches_by_halfyear_bar.png             

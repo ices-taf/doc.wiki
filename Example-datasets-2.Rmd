@@ -12,7 +12,7 @@ See also:
 [Example data records (bib entries)](Example-data-records).
 
 This page was based on using the `icesTAF` package version ```r packageVersion("icesTAF")```
-dated ```r packageDate("icesTAF")```.  
+dated ```r packageDate("icesTAF")```.
 
 This example requires a package to be installed that is not on CRAN. Please ensure you have the
 package `stockasessment` by running
@@ -21,9 +21,9 @@ package `stockasessment` by running
 install.packages("stockassessment", repos = "https://fishfollower.r-universe.dev")
 ```
 
-The resulting TAF analysis created from this example is 
+The resulting TAF analysis created from this example is
 on GitHub: [github.com/ices-taf-dev/wiki-example-2](https://github.com/ices-taf-dev/wiki-example-2),
-if you dont want to build up the code yourself by following the example, you can skip to the end 
+if you dont want to build up the code yourself by following the example, you can skip to the end
 and run on your computer by downloading the complete code and running it like this:
 
 ```{r, eval = FALSE}
@@ -42,7 +42,7 @@ browseURL(run_dir)
 ## In this guide
 
 * [Creating an empty TAF project](#creating-an-empty-TAF-project)
-* [Adding SAM input data via a bootstrap script](#adding-sam-input-data-via-a-bootstrap-script)
+* [Adding SAM input data via a boot script](#adding-sam-input-data-via-a-boot-script)
 
 ## Creating an empty TAF project
 
@@ -61,9 +61,9 @@ tafdir <- "example-2"
 printDir(tafdir)
 ```
 
-## Adding SAM input data via a bootstrap script
+## Adding SAM input data via a boot script
 
-Tso get the input data for a stock asseement run on 
+Tso get the input data for a stock asseement run on
 [stockassessment.org/](https://stockassessment.org/), we can use a short script. It is provided here
 as code that will create the script for you - normally you would create these scripts yourself.
 
@@ -79,11 +79,11 @@ fit <- fitfromweb("WBCod_2021_cand01")
 save(fit, file = "fit.rData")
 
 ',
-  file = "bootstrap/sam_fit.R"
+  file = "boot/sam_fit.R"
 )
 ```
 
-bootsrap scripts such as this one, goes in the `bootstrap` folder:
+bootsrap scripts such as this one, goes in the `boot` folder:
 
 ```{r, echo = FALSE, results="asis"}
 printDir(tafdir)
@@ -114,7 +114,7 @@ for (file in files) {
 }
 
 ',
-  file = "bootstrap/sam_data.R"
+  file = "boot/sam_data.R"
 )
 ```
 
@@ -144,7 +144,7 @@ printDir(tafdir)
 and after running
 ```{r, echo = -1}
 setwd(tafdir)
-taf.bootstrap()
+taf.boot()
 ```
 your project should now look like this:
 

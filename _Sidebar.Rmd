@@ -36,7 +36,7 @@ output: github_document
   * [Running an existing analysis](Running-an-existing-analysis)
   * TAF hints and tips
   * Working with GitHub
-  * The Bootstrap phase
+  * The boot phase
     * Adding data sets
     * Making data sets avalailable to your analysis
   * The analysis phase

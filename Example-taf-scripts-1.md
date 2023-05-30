@@ -3,8 +3,8 @@ See also: [Getting set up](Getting-set-up), [Running a TAF
 analysis](Running-a-TAF-analysis), [Creating TAF
 datasets](Creating-TAF-datasets).
 
-This page was based on using the `icesTAF` package version `4.1.0` dated
-`2023-01-22`.
+This page was based on using the `icesTAF` package version `4.2.0` dated
+`2023-03-21`.
 
 The resulting TAF analysis created from this example is on GitHub:
 [github.com/ices-taf-dev/wiki-example-3](https://github.com/ices-taf-dev/wiki-example-3),
@@ -26,8 +26,8 @@ browseURL(run_dir)
 
 ## In this guide
 
-  - [The excercise](#the-excercise)
-  - [The answer](#the-answer)
+- [The excercise](#the-excercise)
+- [The answer](#the-answer)
 
 ## The excercise
 
@@ -69,7 +69,7 @@ The steps you should follow are:
 4.  Extract the code for the `output.R` section
 5.  Extract the code for the `report.R` section
 
-At each stage you can test with `taf.bootstrap()` and `sourceTAF()` as
+At each stage you can test with `taf.boot()` and `sourceTAF()` as
 appropriate, and finally check the whole thing runs by calling
 `taf.bootsrap(taf=TRUE)` and `sourceAll()`.
 

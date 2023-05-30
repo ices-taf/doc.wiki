@@ -2,15 +2,15 @@
 See also: [Creating a TAF analysis](Creating-a-TAF-analysis), [Bib
 entries](Bib-entries).
 
-This page was based on using the `icesTAF` package version `4.1.0` dated
-`2023-01-22`.
+This page was based on using the `icesTAF` package version `4.2.0` dated
+`2023-03-21`.
 
 ## In this guide
 
-  - [Using a script to download a zip
-    file](#Using-a-script-to-download-a-zip-file)
-  - [Get the ICES Word template](#Get-the-ICES-Word-template)
-  - [Further `DATA.bib` entries](#Further-DATA.bib-entries)
+- [Using a script to download a zip
+  file](#Using-a-script-to-download-a-zip-file)
+- [Get the ICES Word template](#Get-the-ICES-Word-template)
+- [Further `DATA.bib` entries](#Further-DATA.bib-entries)
 
 ## Using a script to download a zip file
 
@@ -19,7 +19,7 @@ We will start with an empty repository
 ``` r
                  
  test_datasets   
-  ¦--bootstrap   
+  ¦--boot        
   ¦   °--initial 
   ¦       °--data
   ¦--data.R      
@@ -71,13 +71,13 @@ function
   )
 ```
 
-After you have created the script in the bootstrap folder called
+After you have created the script in the boot folder called
 `icesareas.R` the directory structure should look like this:
 
 ``` r
                     
  test_datasets      
-  ¦--bootstrap      
+  ¦--boot           
   ¦   ¦--DATA.bib   
   ¦   ¦--icesareas.R
   ¦   °--initial    
@@ -89,18 +89,18 @@ After you have created the script in the bootstrap folder called
 ```
 
 Now we can run
-[`taf.bootstrap`](https://rdrr.io/cran/icesTAF/man/taf.bootstrap.html)
-to process the script to download the process the zip file and now the
-directory structure will look like this
+[`taf.boot`](https://rdrr.io/cran/icesTAF/man/taf.boot.html) to process
+the script to download the process the zip file and now the directory
+structure will look like this
 
 ``` r
-taf.bootstrap()
+taf.boot()
 ```
 
 ``` r
                                                            
  test_datasets                                             
-  ¦--bootstrap                                             
+  ¦--boot                                                  
   ¦   ¦--data                                              
   ¦   ¦   °--icesareas                                     
   ¦   ¦       ¦--DISCLAIMER_GIS.txt                        
@@ -129,7 +129,7 @@ We will start with an empty repository
 ``` r
                  
  test_datasets   
-  ¦--bootstrap   
+  ¦--boot        
   ¦   °--initial 
   ¦       °--data
   ¦--data.R      
@@ -175,7 +175,7 @@ The directory structure should now look like this:
 ``` r
                  
  test_datasets   
-  ¦--bootstrap   
+  ¦--boot        
   ¦   ¦--DATA.bib
   ¦   °--initial 
   ¦       °--data
@@ -186,18 +186,18 @@ The directory structure should now look like this:
 ```
 
 Now we can run
-[`taf.bootstrap`](https://rdrr.io/cran/icesTAF/man/taf.bootstrap.html)
-to process the script to download the Word template file and now the
-directory structure will look like this
+[`taf.boot`](https://rdrr.io/cran/icesTAF/man/taf.boot.html) to process
+the script to download the Word template file and now the directory
+structure will look like this
 
 ``` r
-taf.bootstrap()
+taf.boot()
 ```
 
 ``` r
                                 
  test_datasets                  
-  ¦--bootstrap                  
+  ¦--boot                       
   ¦   ¦--data                   
   ¦   ¦   °--reportTemplate.docx
   ¦   ¦--DATA.bib               

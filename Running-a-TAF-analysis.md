@@ -1,15 +1,15 @@
 
 See also: [Creating a TAF analysis](Creating-a-TAF-analysis).
 
-This page was based on using the `icesTAF` package version `4.1.0` dated
-`2023-01-22`.
+This page was based on using the `icesTAF` package version `4.2.0` dated
+`2023-03-21`.
 
 ## In this guide
 
-  - [Finding a TAF analysis](#finding-a-taf-analysis)
-  - [Getting the code](#getting-the-code)
-  - [Running the code](#running-the-code)
-  - [Rounding up](#rounding-up)
+- [Finding a TAF analysis](#finding-a-taf-analysis)
+- [Getting the code](#getting-the-code)
+- [Running the code](#running-the-code)
+- [Rounding up](#rounding-up)
 
 ## Finding an analysis
 
@@ -57,7 +57,7 @@ which results in the following files and directories:
 ``` r
                                                      
  .                                                   
-  °--2019_san.sa.6-20230122-193155                   
+  °--2019_san.sa.6-20230530-122740                   
       ¦--bootstrap                                   
       ¦   ¦--DATA.bib                                
       ¦   °--initial                                 
@@ -81,10 +81,10 @@ explaition, we will present each in turn, before showing the two lines
 of code you need to run in the Rounding up section.
 
 1.  install all relavant packages: `install.deps()`
-2.  run the data and software boot procedure: `taf.bootstrap()`
+2.  run the data and software boot procedure: `taf.boot()`
 3.  run the TAF analysis scripts: `sourceAll()`
 
-### 1\. install all relavant packages: `install.deps()`
+### 1. install all relavant packages: `install.deps()`
 
 Some analyses may use R packages that are widely available but that you
 do not have installed on your own computer. The `deps()` function
@@ -104,27 +104,27 @@ not have installed
 install.deps(run_dir)
 ```
 
-### 2\. run the data and software boot procedure: `taf.bootstrap()`
+### 2. run the data and software boot procedure: `taf.boot()`
 
-the next step is to run `taf.bootstrap()`. But before we do this we need
-to set the working direcory to the location of the TAF scripts. Note
-here that the function `setwd()` returns the current working directory
-so we can return to where we were when we are finished.
+the next step is to run `taf.boot()`. But before we do this we need to
+set the working direcory to the location of the TAF scripts. Note here
+that the function `setwd()` returns the current working directory so we
+can return to where we were when we are finished.
 
 ``` r
 oldwd <- setwd(run_dir)
-taf.bootstrap()
+taf.boot()
 ```
 
-    ## [19:31:57] Boot procedure running...
+    ## [12:27:42] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [19:31:57] * reportTemplate.docx
+    ## [12:27:42] * reportTemplate.docx
 
-    ## [19:31:57] * sandeel_assessment_1982_2018.csv
+    ## [12:27:42] * sandeel_assessment_1982_2018.csv
 
-    ## [19:31:57] Boot procedure done
+    ## [12:27:42] Boot procedure done
 
 ``` r
 setwd(oldwd)
@@ -136,7 +136,7 @@ which gathers data and software specified in the `DATA.bib` and
 ``` r
                                                      
  .                                                   
-  °--2019_san.sa.6-20230122-193155                   
+  °--2019_san.sa.6-20230530-122740                   
       ¦--bootstrap                                   
       ¦   ¦--data                                    
       ¦   ¦   ¦--reportTemplate.docx                 
@@ -155,10 +155,10 @@ which gathers data and software specified in the `DATA.bib` and
       °--utilities.R                                 
 ```
 
-notice that there is a new folder `bootstrap/data` which contains files
-that can now be used by the TAF analysis scripts in the next section.
+notice that there is a new folder `boot/data` which contains files that
+can now be used by the TAF analysis scripts in the next section.
 
-### 3\. run the TAF analysis scripts: `sourceAll()`
+### 3. run the TAF analysis scripts: `sourceAll()`
 
 The final step is to run `sourceAll()`, which runs, in sequence, the
 `data.R`, `model.R`, `output.R` and `report.R` scripts.
@@ -168,63 +168,24 @@ oldwd <- setwd(run_dir)
 sourceAll()
 ```
 
-    ##   |                                                                                                                                                         |                                                                                                                                                 |   0%  |                                                                                                                                                         |..........                                                                                                                                       |   7%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                                                                                         |.....................                                                                                                                            |  14%
-    ## label: libraries (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                                                                                         |...............................                                                                                                                  |  21%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                                                                                         |.........................................                                                                                                        |  29%
-    ## label: chunk_setup (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                                                                                         |....................................................                                                                                             |  36%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                                                                                         |..............................................................                                                                                   |  43%
-    ## label: pander_settings (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                                                                                         |........................................................................                                                                         |  50%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                                                                                         |...................................................................................                                                              |  57%
-    ## label: caption_counters (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                                                                                         |.............................................................................................                                                    |  64%
-    ##    inline R code fragments
-    ## 
-    ##   |                                                                                                                                                         |........................................................................................................                                         |  71%
-    ## label: catch_table
-    ##   |                                                                                                                                                         |..................................................................................................................                               |  79%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                                                                                         |............................................................................................................................                     |  86%
-    ## label: catch_plot (with options) 
-    ## List of 2
-    ##  $ fig.cap : symbol cap_in
-    ##  $ fig.path: chr "report/summary.png"
-    ## 
-    ##   |                                                                                                                                                         |.......................................................................................................................................          |  93%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                                                                                         |.................................................................................................................................................| 100%
-    ## label: catch_plot2 (with options) 
-    ## List of 2
-    ##  $ fig.cap : symbol cap_in
-    ##  $ fig.path: chr "report/summary.png"
-    ## 
-    ## 
-    ## "C:/Users/colin/AppData/Local/CONTIN~1/MINICO~1/Library/bin/pandoc" +RTS -K512m -RTS report.knit.md --to docx --from markdown+autolink_bare_uris+tex_math_single_backslash --output report.docx --lua-filter "D:\R\win-library\4.2\rmarkdown\rmarkdown\lua\pagebreak.lua" --table-of-contents --toc-depth 3 --highlight-style tango --reference-doc "bootstrap\data\reportTemplate.docx"
+    ## Error in stockInfo(StockCode = "san.sa.6", AssessmentYear = 2019, ContactPerson = "sarahlmillar@ices.dk",  : 
+    ##   argument "StockCategory" is missing, with no default
+
+    ## 1/14                   
+    ## 2/14 [libraries]       
+    ## 3/14                   
+    ## 4/14 [chunk_setup]     
+    ## 5/14                   
+    ## 6/14 [pander_settings] 
+    ## 7/14                   
+    ## 8/14 [caption_counters]
+    ## 9/14                   
+    ## 10/14 [catch_table]     
+    ## 11/14                   
+    ## 12/14 [catch_plot]      
+    ## 13/14                   
+    ## 14/14 [catch_plot2]     
+    ## "C:/PROGRA~1/Pandoc/pandoc" +RTS -K512m -RTS report.knit.md --to docx --from markdown+autolink_bare_uris+tex_math_single_backslash --output report.docx --lua-filter "C:\Users\colin\AppData\Local\R\win-library\4.2\rmarkdown\rmarkdown\lua\pagebreak.lua" --table-of-contents --toc-depth 3 --highlight-style tango --reference-doc "bootstrap\data\reportTemplate.docx"
 
 ``` r
 setwd(oldwd)
@@ -235,7 +196,7 @@ and gives us the complete output from the TAF analyses.
 ``` r
                                                      
  .                                                   
-  °--2019_san.sa.6-20230122-193155                   
+  °--2019_san.sa.6-20230530-122740                   
       ¦--bootstrap                                   
       ¦   ¦--data                                    
       ¦   ¦   ¦--reportTemplate.docx                 
@@ -248,9 +209,6 @@ and gives us the complete output from the TAF analyses.
       ¦   °--summary_catch.csv                       
       ¦--data.R                                      
       ¦--output                                      
-      ¦   ¦--sag_fishdata.csv                        
-      ¦   ¦--sag_info.csv                            
-      ¦   °--sag_upload.xml                          
       ¦--output.R                                    
       ¦--report                                      
       ¦   ¦--catches_by_halfyear_bar.png             

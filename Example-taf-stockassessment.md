@@ -3,15 +3,22 @@ See also: [Getting set up](Getting-set-up), [Running a TAF
 analysis](Running-a-TAF-analysis), [Creating TAF
 datasets](Creating-TAF-datasets).
 
-This page was based on using the `icesTAF` package version `4.1.0` dated
-`2023-01-23`.
+This page was based on using the `icesTAF` package version `4.2.0` dated
+`2023-03-21`.
 
-This example requires a package to be installed that is not on CRAN.
+This example requires packages to be installed that is not on CRAN.
 Please ensure you have the package `stockasessment` by running
 
 ``` r
 # Download and install stockassessment in R
 install.packages("stockassessment", repos = "https://fishfollower.r-universe.dev")
+```
+
+and the `FLfse` package by running
+
+``` r
+# Download and install stockassessment in R
+install.packages("FLfse", repos = "https://ices-tools-prod.r-universe.dev")
 ```
 
 The resulting TAF analysis created from this example is on GitHub:
@@ -34,17 +41,17 @@ browseURL(run_dir)
 
 ## In this guide
 
-  - [Creating an empty stockassessment.org TAF
-    project](#creating-an-empty-stockassessment.org-TAF-project)
-  - [Preprocess the data](#preprocess-the-data)
-  - [Running a model](#running-a-model)
-  - [Writing TAF tables](#writing-taf-tables)
-  - [Formatted output for reporting](#formatted-output-for-reporting)
+- [Creating an empty stockassessment.org TAF
+  project](#creating-an-empty-stockassessment.org-TAF-project)
+- [Preprocess the data](#preprocess-the-data)
+- [Running a model](#running-a-model)
+- [Writing TAF tables](#writing-taf-tables)
+- [Formatted output for reporting](#formatted-output-for-reporting)
 
 ## Creating an empty stockassessment.org TAF project
 
-First we create an empty TAF project set up with a bootstrap section for
-a stock assessment created on stock
+First we create an empty TAF project set up with a boot section for a
+stock assessment created on stock
 [stockassessment.org/](https://stockassessment.org/), and in this case
 we will call it `example-4` and choose the run called:
 `WBCod_2021_cand01`, and then moving our working directory to this
@@ -68,7 +75,7 @@ resulting in the following:
 ``` r
                      
  example-4           
-  ¦--bootstrap       
+  ¦--boot            
   ¦   ¦--DATA.bib    
   ¦   ¦--initial     
   ¦   ¦   °--data    
@@ -83,25 +90,25 @@ resulting in the following:
 and after running
 
 ``` r
-taf.bootstrap()
+taf.boot()
 ```
 
-    ## [14:12:10] Boot procedure running...
+    ## [12:26:14] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [14:12:10] * sam_data
+    ## [12:26:14] * sam_data
 
-    ## [14:12:11] * sam_config
+    ## [12:26:15] * sam_config
 
-    ## [14:12:11] Boot procedure done
+    ## [12:26:15] Boot procedure done
 
 your project should now look like this:
 
 ``` r
                            
  example-4                 
-  ¦--bootstrap             
+  ¦--boot                  
   ¦   ¦--data              
   ¦   ¦   ¦--sam_config    
   ¦   ¦   ¦   °--model.cfg 
@@ -134,14 +141,14 @@ create some standard TAF files.
 ## Preprocess the data
 
 Now that you have created the file structure and uploaded your data,
-it’s time to turn your attention to the `data.R` script. The purpose
-of this script is to do some data processing. This could be (among other
+it’s time to turn your attention to the `data.R` script. The purpose of
+this script is to do some data processing. This could be (among other
 things):
 
-  - calculating a plus group,
-  - taking averages of survey indices,
-  - calculating fill-in values and removing outliers,
-  - calculating smoothed time series
+- calculating a plus group,
+- taking averages of survey indices,
+- calculating fill-in values and removing outliers,
+- calculating smoothed time series
 
 The `data.R` script should also write out input data into flat `.csv`
 files, so they are readable and reviewable by others.
@@ -171,7 +178,7 @@ library(stockassessment)
 # ensure directory
 mkdir("data")
 
-#  Read underlying data from bootstrap/data
+#  Read underlying data from boot/data
 # ...
 ```
 
@@ -190,7 +197,7 @@ library(stockassessment)
 # ensure directory
 mkdir("data")
 
-#  Read underlying data from bootstrap/data
+#  Read underlying data from boot/data
 # quick utility function
 read.ices.taf <- function(...) {
   read.ices(taf.data.path("sam_data", ...))
@@ -282,16 +289,16 @@ And this concludes the data script. To test the script you can run
 sourceTAF("data")
 ```
 
-    ## [14:12:11] data.R running...
+    ## [12:26:15] data.R running...
 
-    ## [14:12:13]   data.R done
+    ## [12:26:16]   data.R done
 
 your project should now look like this:
 
 ``` r
                            
  example-4                 
-  ¦--bootstrap             
+  ¦--boot                  
   ¦   ¦--data              
   ¦   ¦   ¦--sam_config    
   ¦   ¦   ¦   °--model.cfg 
@@ -337,7 +344,7 @@ your project should now look like this:
 
 Although in this example the model has already been run elsewhere, we
 can still choose to rerun the model or even conduct further analyses.
-Here we load the model from the `bootstrap/data` folder and run a
+Here we load the model from the `boot/data` folder and run a
 retrospective analysis. then save the results in the model folder.
 
 ``` r
@@ -360,7 +367,7 @@ load("data/data.RData", verbose = TRUE)
 conf <-
   loadConf(
     dat,
-    "bootstrap/data/sam_config/model.cfg",
+    "boot/data/sam_config/model.cfg",
     patch = TRUE
   )
 
@@ -386,7 +393,7 @@ your project should now look like this:
 ``` r
                            
  example-4                 
-  ¦--bootstrap             
+  ¦--boot                  
   ¦   ¦--data              
   ¦   ¦   ¦--sam_config    
   ¦   ¦   ¦   °--model.cfg 
@@ -424,8 +431,6 @@ your project should now look like this:
   ¦   °--wstock.csv        
   ¦--data.R                
   ¦--model                 
-  ¦   ¦--fit.RData         
-  ¦   °--retro_fit.RData   
   ¦--model.R               
   ¦--output.R              
   °--report.R              
@@ -492,21 +497,18 @@ This concludes the ouput script. To test the script you can run
 sourceTAF("output")
 ```
 
-    ## [14:12:38] output.R running...
+    ## [12:26:16] output.R running...
 
-    ## Loading objects:
-    ##   fit
+    ## Error in library(FLfse) : there is no package called 'FLfse'
 
-    ## Warning in FUN(X[[i]], ...): duplicated column name: Low
-
-    ## [14:12:38]   output.R done
+    ## [12:26:16]   output.R failed
 
 your project should now look like this:
 
 ``` r
                            
  example-4                 
-  ¦--bootstrap             
+  ¦--boot                  
   ¦   ¦--data              
   ¦   ¦   ¦--sam_config    
   ¦   ¦   ¦   °--model.cfg 
@@ -544,15 +546,7 @@ your project should now look like this:
   ¦   °--wstock.csv        
   ¦--data.R                
   ¦--model                 
-  ¦   ¦--fit.RData         
-  ¦   °--retro_fit.RData   
   ¦--model.R               
-  ¦--output                
-  ¦   ¦--fatage.csv        
-  ¦   ¦--mohns_rho.csv     
-  ¦   ¦--natage.csv        
-  ¦   ¦--partab.csv        
-  ¦   °--tab_summary.csv   
   ¦--output.R              
   °--report.R              
 ```
@@ -566,8 +560,8 @@ script becomes a like a recipe, that sources each relavent script in
 turn. In this example we are going to make three seperate scripts, and
 an R markdown script to create a report:
 
-  - report\_plots.R
-  - report\_tables.R
+- report_plots.R
+- report_tables.R
 
 This means that the central `report.R` script will look like this:
 
@@ -655,9 +649,9 @@ write.taf(catage, "report/catage.csv")
 
 In completing this section we will create three more scripts:
 
-  - report\_doc.R
-  - report.Rmd
-  - utilities.R
+- report_doc.R
+- report.Rmd
+- utilities.R
 
 And add an extra record to the `DATA.bib` file, which will get a
 template word document that will be used in the `report.Rmd` to produce
@@ -707,9 +701,9 @@ The `report.Rmd` script is very much an example and not a suggestion.
 The code is found here:
 [report.Rmd](https://github.com/ices-taf-dev/wiki-example-stockassessment/blob/main/report.Rmd)
 
-and this requires an additional file in the bootstrap data folder, a
-word document that acts like a template for formats and styles. To add
-this run:
+and this requires an additional file in the boot data folder, a word
+document that acts like a template for formats and styles. To add this
+run:
 
 ``` r
 draft.data(
@@ -725,35 +719,35 @@ draft.data(
 setwd("..")
 ```
 
-and then run `taf.bootstrap()` again to fetch the word template into the
-`bootstrap/data` folder
+and then run `taf.boot()` again to fetch the word template into the
+`boot/data` folder
 
 ``` r
-taf.bootstrap()
+taf.boot()
 ```
 
-    ## [14:12:38] Boot procedure running...
+    ## [12:26:16] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [14:12:38] * sam_data
+    ## [12:26:16] * sam_data
 
     ##   Skipping script 'sam_data.R' (directory contains files already).
 
-    ## [14:12:38] * sam_config
+    ## [12:26:16] * sam_config
 
     ##   Skipping script 'sam_config.R' (directory contains files already).
 
-    ## [14:12:38] * reportTemplate.docx
+    ## [12:26:16] * reportTemplate.docx
 
-    ## [14:12:39] Boot procedure done
+    ## [12:26:17] Boot procedure done
 
 your project should now look like this:
 
 ``` r
                                 
  example-4                      
-  ¦--bootstrap                  
+  ¦--boot                       
   ¦   ¦--data                   
   ¦   ¦   ¦--reportTemplate.docx
   ¦   ¦   ¦--sam_config         
@@ -792,15 +786,7 @@ your project should now look like this:
   ¦   °--wstock.csv             
   ¦--data.R                     
   ¦--model                      
-  ¦   ¦--fit.RData              
-  ¦   °--retro_fit.RData        
   ¦--model.R                    
-  ¦--output                     
-  ¦   ¦--fatage.csv             
-  ¦   ¦--mohns_rho.csv          
-  ¦   ¦--natage.csv             
-  ¦   ¦--partab.csv             
-  ¦   °--tab_summary.csv        
   ¦--output.R                   
   ¦--report.R                   
   ¦--report.Rmd                 
@@ -817,171 +803,48 @@ Once all this code is in place the whole report section can be run
 sourceTAF("report")
 ```
 
-    ## [14:12:39] report.R running...
+    ## [12:26:17] report.R running...
 
-    ## [14:12:39] report_plots.R running...
+    ## [12:26:17] report_plots.R running...
 
-    ## [14:12:40]   report_plots.R done
+    ## Warning in readChar(con, 5L, useBytes = TRUE): cannot open compressed file 'model/fit.rData', probable reason 'No such file or directory'
 
-    ## [14:12:40] report_tables.R running...
+    ## Error in readChar(con, 5L, useBytes = TRUE) : cannot open the connection
 
-    ## [14:12:40]   report_tables.R done
+    ## [12:26:17]   report_plots.R failed
 
-    ## [14:12:40] report_doc.R running...
+    ## [12:26:17] report_tables.R running...
+
+    ## Warning in readChar(con, 5L, useBytes = TRUE): cannot open compressed file 'model/fit.RData', probable reason 'No such file or directory'
+
+    ## Error in readChar(con, 5L, useBytes = TRUE) : cannot open the connection
+
+    ## [12:26:17]   report_tables.R failed
+
+    ## [12:26:17] report_doc.R running...
 
     ## 
     ## 
     ## processing file: report.Rmd
 
-    ##   |                                                                                 |                                                                         |   0%  |                                                                                 |....                                                                     |   6%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |.........                                                                |  12%
-    ## label: libraries (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                 |.............                                                            |  18%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |.................                                                        |  24%
-    ## label: chunk_setup (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                 |.....................                                                    |  29%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |..........................                                               |  35%
-    ## label: pander_settings (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                 |..............................                                           |  41%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |..................................                                       |  47%
-    ## label: caption_counters (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                 |.......................................                                  |  53%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |...........................................                              |  59%
-    ## label: catch_table
-    ##   |                                                                                 |...............................................                          |  65%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |....................................................                     |  71%
-    ## label: mohns
-    ##   |                                                                                 |........................................................                 |  76%
-    ##    inline R code fragments
-    ## 
-    ##   |                                                                                 |............................................................             |  82%
-    ## label: retro_plot (with options) 
-    ## List of 1
-    ##  $ fig.cap: symbol cap_in
-    ## 
-    ##   |                                                                                 |................................................................         |  88%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |.....................................................................    |  94%
-    ## label: catch_plot (with options) 
-    ## List of 1
-    ##  $ fig.cap: symbol cap_in
-    ## 
-    ##   |                                                                                 |.........................................................................| 100%
-    ##   ordinary text without R code
-
-    ## output file: report.knit.md
-
-    ## "C:/Users/colin/AppData/Local/CONTIN~1/MINICO~1/Library/bin/pandoc" +RTS -K512m -RTS report.knit.md --to docx --from markdown+autolink_bare_uris+tex_math_single_backslash --output report.docx --lua-filter "D:\R\win-library\4.2\rmarkdown\rmarkdown\lua\pagebreak.lua" --table-of-contents --toc-depth 3 --highlight-style tango --reference-doc "bootstrap\data\reportTemplate.docx" --filter "C:/Users/colin/AppData/Local/CONTIN~1/MINICO~1/Library/bin/pandoc-citeproc.exe"
+    ## 1/17                   
+    ## 2/17 [libraries]
 
     ## 
-    ## Output created: report.docx
-    ## 
-    ## 
-    ## processing file: report.Rmd
+    ## Quitting from lines 16-19 [libraries] (report.Rmd)
 
-    ##   |                                                                                 |                                                                         |   0%  |                                                                                 |....                                                                     |   6%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |.........                                                                |  12%
-    ## label: libraries (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                 |.............                                                            |  18%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |.................                                                        |  24%
-    ## label: chunk_setup (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                 |.....................                                                    |  29%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |..........................                                               |  35%
-    ## label: pander_settings (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                 |..............................                                           |  41%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |..................................                                       |  47%
-    ## label: caption_counters (with options) 
-    ## List of 1
-    ##  $ include: logi FALSE
-    ## 
-    ##   |                                                                                 |.......................................                                  |  53%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |...........................................                              |  59%
-    ## label: catch_table
-    ##   |                                                                                 |...............................................                          |  65%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |....................................................                     |  71%
-    ## label: mohns
-    ##   |                                                                                 |........................................................                 |  76%
-    ##    inline R code fragments
-    ## 
-    ##   |                                                                                 |............................................................             |  82%
-    ## label: retro_plot (with options) 
-    ## List of 1
-    ##  $ fig.cap: symbol cap_in
-    ## 
-    ##   |                                                                                 |................................................................         |  88%
-    ##   ordinary text without R code
-    ## 
-    ##   |                                                                                 |.....................................................................    |  94%
-    ## label: catch_plot (with options) 
-    ## List of 1
-    ##  $ fig.cap: symbol cap_in
-    ## 
-    ##   |                                                                                 |.........................................................................| 100%
-    ##   ordinary text without R code
+    ## Error in library(captioner) : there is no package called 'captioner'
 
-    ## output file: report.knit.md
+    ## [12:26:17]   report_doc.R failed
 
-    ## "C:/Users/colin/AppData/Local/CONTIN~1/MINICO~1/Library/bin/pandoc" +RTS -K512m -RTS report.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output report.html --lua-filter "D:\R\win-library\4.2\rmarkdown\rmarkdown\lua\pagebreak.lua" --lua-filter "D:\R\win-library\4.2\rmarkdown\rmarkdown\lua\latex-div.lua" --self-contained --variable bs3=TRUE --section-divs --template "D:\R\win-library\4.2\rmarkdown\rmd\h\default.html" --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable "mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" --include-in-header "C:\Users\colin\AppData\Local\Temp\RtmpK0KUVr\rmarkdown-str582c48d41d4.html" --filter "C:/Users/colin/AppData/Local/CONTIN~1/MINICO~1/Library/bin/pandoc-citeproc.exe"
-
-    ## 
-    ## Output created: report.html
-
-    ## [14:12:50]   report_doc.R done
-
-    ## [14:12:50]   report.R done
+    ## [12:26:17]   report.R done
 
 your completed project should now look like this:
 
 ``` r
                                 
  example-4                      
-  ¦--bootstrap                  
+  ¦--boot                       
   ¦   ¦--data                   
   ¦   ¦   ¦--reportTemplate.docx
   ¦   ¦   ¦--sam_config         
@@ -1020,26 +883,9 @@ your completed project should now look like this:
   ¦   °--wstock.csv             
   ¦--data.R                     
   ¦--model                      
-  ¦   ¦--fit.RData              
-  ¦   °--retro_fit.RData        
   ¦--model.R                    
-  ¦--output                     
-  ¦   ¦--fatage.csv             
-  ¦   ¦--mohns_rho.csv          
-  ¦   ¦--natage.csv             
-  ¦   ¦--partab.csv             
-  ¦   °--tab_summary.csv        
   ¦--output.R                   
   ¦--report                     
-  ¦   ¦--catage.csv             
-  ¦   ¦--Fbar.png               
-  ¦   ¦--Landings.png           
-  ¦   ¦--Rec.png                
-  ¦   ¦--report.docx            
-  ¦   ¦--report.html            
-  ¦   ¦--retrospective.png      
-  ¦   ¦--SSB.png                
-  ¦   °--summary.png            
   ¦--report.R                   
   ¦--report.Rmd                 
   ¦--report_doc.R               
@@ -1052,8 +898,8 @@ The final check that everything is working from start to finish is to
 run:
 
 ``` r
-# re run bootstrap, downloading all data again
-taf.bootstrap(taf = TRUE)
+# re run boot, downloading all data again
+taf.boot(taf = TRUE)
 # clean all folders and rerun from scratch
 sourceAll()
 ```

@@ -23,19 +23,19 @@ dated ```r packageDate("icesTAF")```.
 ## Finding an analysis
 
 The first step is finding a TAF analysis that you want to run.  All TAF stock assessments
-are made available on the [TAF web application](https://taf.ices.dk/app/about) 
-(see screenshot below). There are publicly avilable analyses and private ones.  Private 
-analyses have not yet been made publicly available and require to be reviewed. Public 
-analyses are accessed by clicking the "see publlic demo" button, and private analyses are 
-accessed by clicking the "Manage stock assessments" button - this is only available to 
-logged in users of the ICES network and specifically to members of ICES stock assessment 
+are made available on the [TAF web application](https://taf.ices.dk/app/about)
+(see screenshot below). There are publicly avilable analyses and private ones.  Private
+analyses have not yet been made publicly available and require to be reviewed. Public
+analyses are accessed by clicking the "see publlic demo" button, and private analyses are
+accessed by clicking the "Manage stock assessments" button - this is only available to
+logged in users of the ICES network and specifically to members of ICES stock assessment
 working groups.
 
 [![taf application screenshot](img/taf-app.png)](https://taf.ices.dk/app/about)
 
-In the following example we will select the 2019 sandeel in area 6 assessment, and the 
-application gives a link to the github repository for the code as 
-[`github.com/ices-taf/2019_san.sa.6`](https://github.com/ices-taf/2019_san.sa.6). 
+In the following example we will select the 2019 sandeel in area 6 assessment, and the
+application gives a link to the github repository for the code as
+[`github.com/ices-taf/2019_san.sa.6`](https://github.com/ices-taf/2019_san.sa.6).
 as seen below:
 
 [![taf application (sandeel) screenshot](img/taf-app-sandeel.png)](https://taf.ices.dk/app/demo#!/2019/san.sa.6)
@@ -66,7 +66,7 @@ in the function `run.analysis()`, but for the sake of explaition, we will presen
 turn, before showing the two lines of code you need to run in the Rounding up section.
 
 1. install all relavant packages: `install.deps()`
-2. run the data and software boot procedure: `taf.bootstrap()`
+2. run the data and software boot procedure: `taf.boot()`
 3. run the TAF analysis scripts: `sourceAll()`
 
 ### 1. install all relavant packages: `install.deps()`
@@ -83,29 +83,29 @@ and the following function installs all of those packages that you do not have i
 install.deps(run_dir)
 ```
 
-### 2. run the data and software boot procedure: `taf.bootstrap()`
+### 2. run the data and software boot procedure: `taf.boot()`
 
-the next step is to run `taf.bootstrap()`.  But before we do this we need to set the working
+the next step is to run `taf.boot()`.  But before we do this we need to set the working
 direcory to the location of the TAF scripts.  Note here that the function `setwd()` returns the
 current working directory so we can return to where we were when we are finished.
 ```{r}
 oldwd <- setwd(run_dir)
-taf.bootstrap()
+taf.boot()
 setwd(oldwd)
 ```
 
 which gathers data and software specified in the `DATA.bib` and `SOFTWARE.bib` files, and
 results in the following
-```{r taf-bootstrap-output, results='asis', echo=FALSE}
+```{r taf-boot-output, results='asis', echo=FALSE}
 printDir(run_dir)
 ```
 
-notice that there is a new folder `bootstrap/data` which contains files that can now be used
+notice that there is a new folder `boot/data` which contains files that can now be used
 by the TAF analysis scripts in the next section.
 
 ### 3. run the TAF analysis scripts: `sourceAll()`
 
-The final step is to run `sourceAll()`, which runs, in sequence, the `data.R`, `model.R`, 
+The final step is to run `sourceAll()`, which runs, in sequence, the `data.R`, `model.R`,
 `output.R` and `report.R` scripts.
 ```{r, message=FALSE}
 oldwd <- setwd(run_dir)
