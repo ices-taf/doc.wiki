@@ -93,15 +93,15 @@ and after running
 taf.boot()
 ```
 
-    ## [12:26:14] Boot procedure running...
+    ## [09:16:56] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:26:14] * sam_data
+    ## [09:16:56] * sam_data
 
-    ## [12:26:15] * sam_config
+    ## [09:16:58] * sam_config
 
-    ## [12:26:15] Boot procedure done
+    ## [09:16:58] Boot procedure done
 
 your project should now look like this:
 
@@ -289,9 +289,9 @@ And this concludes the data script. To test the script you can run
 sourceTAF("data")
 ```
 
-    ## [12:26:15] data.R running...
+    ## [09:16:58] data.R running...
 
-    ## [12:26:16]   data.R done
+    ## [09:16:59]   data.R done
 
 your project should now look like this:
 
@@ -497,11 +497,15 @@ This concludes the ouput script. To test the script you can run
 sourceTAF("output")
 ```
 
-    ## [12:26:16] output.R running...
+    ## [09:16:59] output.R running...
 
-    ## Error in library(FLfse) : there is no package called 'FLfse'
+    ## Warning: replacing previous import 'FLCore::weighted.mean' by 'stats::weighted.mean' when loading 'FLfse'
 
-    ## [12:26:16]   output.R failed
+    ## Warning in readChar(con, 5L, useBytes = TRUE): cannot open compressed file 'model/fit.rData', probable reason 'No such file or directory'
+
+    ## Error in readChar(con, 5L, useBytes = TRUE) : cannot open the connection
+
+    ## [09:17:00]   output.R failed
 
 your project should now look like this:
 
@@ -547,6 +551,7 @@ your project should now look like this:
   ¦--data.R                
   ¦--model                 
   ¦--model.R               
+  ¦--output                
   ¦--output.R              
   °--report.R              
 ```
@@ -726,21 +731,21 @@ and then run `taf.boot()` again to fetch the word template into the
 taf.boot()
 ```
 
-    ## [12:26:16] Boot procedure running...
+    ## [09:17:00] Boot procedure running...
 
     ## Processing DATA.bib
 
-    ## [12:26:16] * sam_data
+    ## [09:17:00] * sam_data
 
     ##   Skipping script 'sam_data.R' (directory contains files already).
 
-    ## [12:26:16] * sam_config
+    ## [09:17:00] * sam_config
 
     ##   Skipping script 'sam_config.R' (directory contains files already).
 
-    ## [12:26:16] * reportTemplate.docx
+    ## [09:17:00] * reportTemplate.docx
 
-    ## [12:26:17] Boot procedure done
+    ## [09:17:01] Boot procedure done
 
 your project should now look like this:
 
@@ -787,6 +792,7 @@ your project should now look like this:
   ¦--data.R                     
   ¦--model                      
   ¦--model.R                    
+  ¦--output                     
   ¦--output.R                   
   ¦--report.R                   
   ¦--report.Rmd                 
@@ -803,41 +809,50 @@ Once all this code is in place the whole report section can be run
 sourceTAF("report")
 ```
 
-    ## [12:26:17] report.R running...
+    ## [09:17:01] report.R running...
 
-    ## [12:26:17] report_plots.R running...
+    ## [09:17:01] report_plots.R running...
 
     ## Warning in readChar(con, 5L, useBytes = TRUE): cannot open compressed file 'model/fit.rData', probable reason 'No such file or directory'
 
     ## Error in readChar(con, 5L, useBytes = TRUE) : cannot open the connection
 
-    ## [12:26:17]   report_plots.R failed
+    ## [09:17:01]   report_plots.R failed
 
-    ## [12:26:17] report_tables.R running...
+    ## [09:17:01] report_tables.R running...
 
     ## Warning in readChar(con, 5L, useBytes = TRUE): cannot open compressed file 'model/fit.RData', probable reason 'No such file or directory'
 
     ## Error in readChar(con, 5L, useBytes = TRUE) : cannot open the connection
 
-    ## [12:26:17]   report_tables.R failed
+    ## [09:17:01]   report_tables.R failed
 
-    ## [12:26:17] report_doc.R running...
+    ## [09:17:01] report_doc.R running...
 
     ## 
     ## 
     ## processing file: report.Rmd
 
     ## 1/17                   
-    ## 2/17 [libraries]
+    ## 2/17 [libraries]       
+    ## 3/17                   
+    ## 4/17 [chunk_setup]     
+    ## 5/17                   
+    ## 6/17 [pander_settings] 
+    ## 7/17                   
+    ## 8/17 [caption_counters]
+    ## 9/17                   
+    ## 10/17 [catch_table]
 
     ## 
-    ## Quitting from lines 16-19 [libraries] (report.Rmd)
+    ## Quitting from lines 61-68 [catch_table] (report.Rmd)
 
-    ## Error in library(captioner) : there is no package called 'captioner'
+    ## Error in file(file, "rt", encoding = fileEncoding) : 
+    ##   cannot open the connection
 
-    ## [12:26:17]   report_doc.R failed
+    ## [09:17:01]   report_doc.R failed
 
-    ## [12:26:17]   report.R done
+    ## [09:17:01]   report.R done
 
 your completed project should now look like this:
 
@@ -884,6 +899,7 @@ your completed project should now look like this:
   ¦--data.R                     
   ¦--model                      
   ¦--model.R                    
+  ¦--output                     
   ¦--output.R                   
   ¦--report                     
   ¦--report.R                   

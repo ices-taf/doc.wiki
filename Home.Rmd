@@ -24,6 +24,6 @@ Suggested pages to begin with:
 
 ## Stock assessment templates
 
+* [Example Cat 1 TAF stockassessment](Example-cat-1-stock-assessment)
 * [Example Cat 3 TAF stockassessment](Example-cat-3-stock-assessment)
 * [Example Cat 5 TAF stockassessment](Example-cat-5-stock-assessment)
-* [Example TAF stockassessment](Example-taf-stockassessment)
