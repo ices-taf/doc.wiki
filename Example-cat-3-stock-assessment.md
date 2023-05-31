@@ -26,9 +26,6 @@ browseURL(run_dir)
 
 The final project should look like this:
 
-    ## Error in taf.library(cat3advice) : directory 'boot/library' not found
-    ## Error in gzfile(file, "rb") : cannot open the connection
-
 ``` r
                                       
  cat-3-example                        
@@ -51,15 +48,34 @@ The final project should look like this:
   ¦   ¦--length_data.csv              
   ¦   °--length_data.rds              
   ¦--data.R                           
+  ¦--model                            
+  ¦   °--advice.rds                   
   ¦--model.R                          
   ¦--README.Rmd                       
   ¦--report                           
   ¦   ¦--figures                      
+  ¦   ¦   ¦--rfb_b.png                
+  ¦   ¦   ¦--rfb_f.png                
+  ¦   ¦   ¦--rfb_Lc.png               
+  ¦   ¦   ¦--rfb_Lmean.png            
+  ¦   ¦   ¦--rfb_r.png                
+  ¦   ¦   °--rfb_rb.png               
   ¦   °--tables                       
+  ¦       °--advice_table.txt         
   ¦--report.R                         
   °--report_sg.R                      
 ```
 
 And the figures that were produced are:
 
-![]()
+![](img/rfb_b.png)
+
+![](img/rfb_f.png)
+
+![](img/rfb_Lc.png)
+
+![](img/rfb_Lmean.png)
+
+![](img/rfb_r.png)
+
+![](img/rfb_rb.png)
