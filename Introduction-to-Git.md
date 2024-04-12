@@ -1,3 +1,4 @@
+### Git
 Git a is free and open-sourced Version Control System (https://git-scm.com/), which as the name implies, is a way to manage different versions of your codebase. Version control is a category of software that keeps track of changes to your files for you. It allows you to: 
 
 * Keep the entire history of a file, you can inspect a file throughout its lifetime (changes log). 
