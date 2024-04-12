@@ -18,5 +18,6 @@ To get started with Git: https://git-scm.com/book/en/v2/Getting-Started-Installi
 
 ### GitHub
 GitHub is a free website and cloud-based service that helps developers/contributors store and manage their code and other work, as well as track and control the changes to their work. You do not need GitHub to use Git, but you cannot use GitHub to its full potential without using Git, because GitHub is the place where you can host all your Git repositories online to easily collaborate with others and work on projects from many locations at the same time. This makes it easier for you and your team to work on projects together because it is a central place to store codes and files and see document what changes have been done during the lifetime of the repository. To be able to access GitHub repositories from your computer and work in collaboration with colleagues, you will have to use the version control system software, Git. Once you can access an online repository you can manually upload files directly or use Git with your code platform to clone the repository and work with it remotely.  
+
 For more information on GitHub and how it can be used https://docs.github.com/en  
 
