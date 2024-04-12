@@ -1,14 +1,14 @@
 ### Create an RStudio Project with Git tracking 
 In RStudio you can create different projects depending on the purpose and state of your project, you have these options to choose from: 
 
-#### New Directory - creates a new project. 
+1. #### New Directory - creates a new project. 
 Click on it and you will be asked what type of project you want to start (New Project, R Package or Shiny application). 
 
 * Click on **File > New Project > New Directory > New Project** 
 * Insert the Directory name (project name) and choose where to store it. 
 * For **Git to track** this project, tick the “Create a Git repository” box and click “Create Project”.  
 
-#### Existing Directory - creates an R project within an existing folder. 
+2. #### Existing Directory - creates an R project within an existing folder. 
 This is useful for example if you already have some data files in a folder and want to analyse them in the same folder. The other option is to create a new R project as explained above and simply move your data files to that folder. 
 
 * Click on File > New Project > Existing Directory  
@@ -18,7 +18,7 @@ This is useful for example if you already have some data files in a folder and w
     * `git add <file> or git add --all` with this you can list the file(s) you want Git to track or track all files. 
     * `git commit` commits all the above-mentioned files to be tracked by Git.
 
-#### Version Control – creates an R project on your local computer from an existing online stored repository
+3. #### Version Control – creates an R project on your local computer from an existing online stored repository
 This is what you typically set up if you need to collaborate with others. 
 
 * Click on **File > New Project > Version Control > Git**. 
