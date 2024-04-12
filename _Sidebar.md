@@ -4,6 +4,7 @@
 -->
 
 - [Home](Home)
+- [Introduction to Git](Introduction to Git)
 - [Getting set up](Getting-set-up)
 - [Running a TAF analysis](Running-a-TAF-analysis)
 - [Creating TAF datasets](Creating-TAF-datasets)
