@@ -4,3 +4,4 @@ If you do not find  a solution to you problem here, please contact the [TAF Team
 
 - [Merge conflicts](Merge-conflicts)
 - [The difference between forks, branches and clones](The-difference-between-forks,-branches-and-clones)
+- [Helpful links](Helpful-links)
