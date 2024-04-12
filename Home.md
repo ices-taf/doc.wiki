@@ -7,6 +7,8 @@ TAF.
 
 Suggested pages to begin with:
 
+- [Introduction to Git](Introduction-to-Git)
+- [Git with RStudio](Git-with-RStudio)
 - [Getting set up](Getting-set-up)
 - [Running a TAF analysis](Running-a-TAF-analysis)
 - [Creating TAF datasets](Creating-TAF-datasets)
