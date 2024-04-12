@@ -1,4 +1,4 @@
-### Create a RStudio Project with Git tracking 
+### Create an RStudio Project with Git tracking 
 In RStudio you can create different projects depending on the purpose and state of your project you have options to choose from: 
 
 #### New Directory - creates a new project. 
