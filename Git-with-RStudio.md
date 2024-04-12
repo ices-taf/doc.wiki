@@ -14,9 +14,9 @@ This is useful for example if you already have some data files in a folder and w
 * Click on File > New Project > Existing Directory  
 * Insert the project folder location on your computer and press “Create Project”. 
 * To get Git to track this project go to the Terminal (flap) in RStudio and type: 
-    * `git init` this is to initiate Git
-    * `git add <file> or git add --all` list the file(s) you want Git to track or all files 
-    * `git commit` commits all the above-mentioned files to be tracked by Git
+    * `git init` this is to initiate Git.
+    * `git add <file> or git add --all` with this you can list the file(s) you want Git to track or track all files. 
+    * `git commit` commits all the above-mentioned files to be tracked by Git.
 
 #### Version Control – creates an R project on your local computer from an existing online stored repository
 This is what you typically set up if you need to collaborate with others. 
