@@ -18,12 +18,13 @@
   - [Example TAF scripts 1](Example-taf-scripts-1)
   - [Example TAF stockassessment](Example-taf-stockassessment)
 - Resources
+  - [FAQ](FAQ)
   - [R packages guide](R-packages-guide)
     <!--  * [List of presentations](List-of-presentations) -->
     <!--  * [Code Snippets](Code-Snippets) --> <!-- * TAF server
     * [Reading TAF files](Reading-TAF-files)
     -->
-  - [FAQ](FAQ)  
+    
 ------------------------------------------------------------------------
 
 <!--
