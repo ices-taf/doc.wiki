@@ -1,5 +1,5 @@
 ### Create an RStudio Project with Git tracking 
-In RStudio you can create different projects depending on the purpose and state of your project you have options to choose from: 
+In RStudio you can create different projects depending on the purpose and state of your project, you have these options to choose from: 
 
 #### New Directory - creates a new project. 
 Click on it and you will be asked what type of project you want to start (New Project, R Package or Shiny application). 
