@@ -66,8 +66,8 @@ following types of values can be used in the source field:
     file to download.
 
 3.  Special value `script`, indicating that a boot script (a custom R
-    script) should be run to fetch data files. The metadata key is used
-    both to identify the script `boot/key.R` and target directory
+    script) should be run to fetch or produce files. The metadata key is
+    used both to identify the script `boot/key.R` and target directory
     `boot/data/key`.
 
 4.  Relative path starting with `initial`, identifying the location of a
