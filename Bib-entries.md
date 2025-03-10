@@ -65,9 +65,9 @@ following types of values can be used in the source field:
 2.  URL starting with `http://`, `https://`, or `ftp://`, identifying a
     file to download.
 
-3.  Special value `script`, indicating that a boot script should be run
-    to fetch files from a web service. The metadata key is used both to
-    identify the script `boot/key.R` and target directory
+3.  Special value `script`, indicating that a boot script (a custom R
+    script) should be run to fetch data files. The metadata key is used
+    both to identify the script `boot/key.R` and target directory
     `boot/data/key`.
 
 4.  Relative path starting with `initial`, identifying the location of a
