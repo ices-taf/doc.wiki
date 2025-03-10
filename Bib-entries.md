@@ -74,7 +74,7 @@ following types of values can be used in the source field:
     file or directory provided by the user.
 
 5.  Special value `file` or `folder`, indicating that the metadata key
-    points to a file or folder name inside `boot/initial/data` or
+    points to a file or folder inside `boot/initial/data` or
     `boot/initial/software`.
 
 ## Model settings
