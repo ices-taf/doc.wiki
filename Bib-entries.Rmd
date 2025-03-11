@@ -58,23 +58,22 @@ The source field specifies where data or software originate from. The following
 types of values can be used in the source field:
 
 1. GitHub reference of the form `owner/repo[/subdir]@ref`, identifying a
-   specific version of GitHub resource, such as an R package. A fixed reference
-   such as a tag, release, or SHA-1 hash is recommended. Branch names, such as
-   `main`, are pointers that are subject to change and therefore not reliable as
-   long-term references.
+   specific version of a GitHub resource, such as an R package. A fixed
+   reference such as a tag, release, or SHA-1 hash is recommended. Branch names,
+   such as `main`, are pointers that are subject to change and therefore not
+   reliable as long-term references.
 
-2. URL starting with `http://`, `https://`, or `ftp://`, identifying a file to
-   download.
+2. URL, identifying a file to download.
 
 3. Special value `script`, indicating that a boot script (a custom R script)
    should be run to fetch or produce files. The metadata key is used both to
    identify the script `boot/key.R` and target directory `boot/data/key`.
 
 4. Relative path starting with `initial`, identifying the location of a file or
-   directory provided by the user.
+   directory somewhere inside the `boot/initial` folder.
 
-5. Special value `file` or `folder`, indicating that the metadata key points to
-   a file or folder inside `boot/initial/data` or `boot/initial/software`.
+5. Special value `file` or `folder`, indicating that the file or folder is
+   inside `boot/initial/data` or `boot/initial/software`.
 
 ## Model settings
 
@@ -86,7 +85,7 @@ and included as a simple `DATA.bib` entry, for example:
   originator = {HAWG},
   year       = {2019},
   title      = {Model settings},
-  source     = {file},
+  source     = {folder},
 }
 ```
 
