@@ -1,7 +1,7 @@
 ### Set up Git with RStudio 
 
 **For Windows users**
-After you have installed Git ([see previous page)](https://github.com/ices-taf/doc/wiki/Introduction-to-Git)
+After you have installed Git ([Introduction to Git)](https://github.com/ices-taf/doc/wiki/Introduction-to-Git)
 From RStudio, under the Tools menu, open Global Options. Go to the Git/SVN section. Find the git program in your Program Files by using the “Browse…” button to set it as the “Git executable”.
 
 **For MAC users**
