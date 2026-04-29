@@ -9,6 +9,17 @@ First, from the Terminal in RStudio (in the same part of RStudio as the R Consol
 
 More information can be found here: https://rcdsdocs.it.northwestern.edu/tutorials/r/git-with-r.html#git-with-r
 
+You need git to know who you are so it can associate your changes with you. 
+Open either the Terminal (Mac) or Git Bash (Windows) and run the following commands, substituting your name and email with the ones in the example. **Remember to use the email associated with your GitHub account.**
+
+To set or change your user name and email for git:
+
+git config --global user.name "John Doe"
+git config --global user.email johndoe@example.com
+You can also do this [via the usethis package in R ](https://happygitwithr.com/hello-git.html):
+
+usethis::use_git_config(user.name="Jane Doe", user.email="jane@example.org")
+
 
 ### Create an RStudio Project with Git tracking 
 In RStudio you can create different projects depending on the purpose and state of your project, you have these options to choose from: 
