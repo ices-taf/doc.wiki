@@ -10,8 +10,6 @@ First, from the Terminal in RStudio (in the same part of RStudio as the R Consol
 More information can be found here: https://rcdsdocs.it.northwestern.edu/tutorials/r/git-with-r.html#git-with-r
 
 
-Further help can be found here:https://rcdsdocs.it.northwestern.edu/tutorials/r/git-with-r.html#git-with-r
-
 ### Create an RStudio Project with Git tracking 
 In RStudio you can create different projects depending on the purpose and state of your project, you have these options to choose from: 
 
