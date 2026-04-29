@@ -1,3 +1,17 @@
+### Set up Git with RStudio 
+
+**For Windows users**
+After you have installed Git ([see previous page)](https://github.com/ices-taf/doc/wiki/Introduction-to-Git)
+From RStudio, under the Tools menu, open Global Options. Go to the Git/SVN section. Find the git program in your Program Files by using the “Browse…” button to set it as the “Git executable”.
+
+**For MAC users**
+First, from the Terminal in RStudio (in the same part of RStudio as the R Console, but a separate tab), type which git to get the path to git. Then, under the Tools menu, open Global Options. Go to the Git/SVN section. Enter the path to git you got from the Terminal in the “Git executable” box.
+
+More information can be found here: https://rcdsdocs.it.northwestern.edu/tutorials/r/git-with-r.html#git-with-r
+
+
+Further help can be found here:https://rcdsdocs.it.northwestern.edu/tutorials/r/git-with-r.html#git-with-r
+
 ### Create an RStudio Project with Git tracking 
 In RStudio you can create different projects depending on the purpose and state of your project, you have these options to choose from: 
 
