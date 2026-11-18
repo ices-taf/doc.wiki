@@ -283,10 +283,10 @@ save(dat, file = "data/data.RData")
 ```
 
 And this concludes the data script. To test the script you can run
-`sourceTAF("data")`
+`source.taf("data")`
 
 ``` r
-sourceTAF("data")
+source.taf("data")
 ```
 
     ## [09:16:58] data.R running...
@@ -386,7 +386,7 @@ save(retro_fit, file = "model/retro_fit.RData")
 ```
 
 And this concludes the model script. To test the script you can run
-`sourceTAF("model")`
+`source.taf("model")`
 
 your project should now look like this:
 
@@ -491,10 +491,10 @@ write.taf(
 ```
 
 This concludes the ouput script. To test the script you can run
-`sourceTAF("output")`
+`source.taf("output")`
 
 ``` r
-sourceTAF("output")
+source.taf("output")
 ```
 
     ## [09:16:59] output.R running...
@@ -580,9 +580,9 @@ library(icesTAF)
 
 mkdir("report")
 
-sourceTAF("report_plots.R")
-sourceTAF("report_tables.R")
-sourceTAF("report_doc.R")
+source.taf("report_plots.R")
+source.taf("report_tables.R")
+source.taf("report_doc.R")
 ```
 
 The contents of these scripts are very much incomplete and are here just
@@ -628,7 +628,7 @@ plot(retro_fit)
 dev.off()
 ```
 
-and this can be run and tested using `sourceTAF("report_plots")`, or
+and this can be run and tested using `source.taf("report_plots")`, or
 simply `source("report_plots.R")`
 
 A simple `report_tables.R` script is
@@ -803,10 +803,10 @@ your project should now look like this:
 ```
 
 Once all this code is in place the whole report section can be run
-`sourceTAF("report")`
+`source.taf("report")`
 
 ``` r
-sourceTAF("report")
+source.taf("report")
 ```
 
     ## [09:17:01] report.R running...
@@ -917,5 +917,5 @@ run:
 # re run boot, downloading all data again
 taf.boot(taf = TRUE)
 # clean all folders and rerun from scratch
-sourceAll()
+source.all()
 ```

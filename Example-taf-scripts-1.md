@@ -69,9 +69,9 @@ The steps you should follow are:
 4.  Extract the code for the `output.R` section
 5.  Extract the code for the `report.R` section
 
-At each stage you can test with `taf.boot()` and `sourceTAF()` as
+At each stage you can test with `taf.boot()` and `source.taf()` as
 appropriate, and finally check the whole thing runs by calling
-`taf.bootsrap(taf=TRUE)` and `sourceAll()`.
+`taf.boot(taf=TRUE)` and `source.all()`.
 
 ## The answer
 
@@ -80,7 +80,7 @@ The final project should look like this:
 ``` r
                           
  example-3                
-  ¦--bootstrap            
+  ¦--boot                 
   ¦   ¦--data             
   ¦   ¦   ¦--cars.csv     
   ¦   ¦   °--trees.csv    

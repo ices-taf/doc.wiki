@@ -246,7 +246,7 @@ unlink(dir(pattern = "OSPAR_subregions_20160418_3857"))
 )
 ```
 
-bootsrap scripts such as this one, goes in the `boot` folder,
+boot scripts such as this one, goes in the `boot` folder,
 
 ```{r, echo = FALSE, results="asis"}
 printDir(tafdir)

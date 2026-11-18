@@ -84,7 +84,7 @@ save(fit, file = "fit.rData")
 )
 ```
 
-bootsrap scripts such as this one, goes in the `boot` folder:
+boot scripts such as this one, goes in the `boot` folder:
 
 ``` r
                   

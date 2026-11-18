@@ -29,7 +29,7 @@ The final project should look like this:
 ``` r
                                                  
  cat-5-example                                   
-  ¦--bootstrap                                   
+  ¦--boot                                        
   ¦   ¦--data                                    
   ¦   ¦   ¦--reportTemplate.docx                 
   ¦   ¦   °--sandeel_assessment_1982_2018.csv    

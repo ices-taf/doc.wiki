@@ -82,7 +82,7 @@ of code you need to run in the Rounding up section.
 
 1.  install all relavant packages: `install.deps()`
 2.  run the data and software boot procedure: `taf.boot()`
-3.  run the TAF analysis scripts: `sourceAll()`
+3.  run the TAF analysis scripts: `source.all()`
 
 ### 1. install all relavant packages: `install.deps()`
 
@@ -158,14 +158,14 @@ which gathers data and software specified in the `DATA.bib` and
 notice that there is a new folder `boot/data` which contains files that
 can now be used by the TAF analysis scripts in the next section.
 
-### 3. run the TAF analysis scripts: `sourceAll()`
+### 3. run the TAF analysis scripts: `source.all()`
 
-The final step is to run `sourceAll()`, which runs, in sequence, the
+The final step is to run `source.all()`, which runs, in sequence, the
 `data.R`, `model.R`, `output.R` and `report.R` scripts.
 
 ``` r
 oldwd <- setwd(run_dir)
-sourceAll()
+source.all()
 ```
 
     ## Error in stockInfo(StockCode = "san.sa.6", AssessmentYear = 2019, ContactPerson = "sarahlmillar@ices.dk",  : 

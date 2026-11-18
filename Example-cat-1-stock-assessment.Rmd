@@ -229,12 +229,12 @@ dat <- setup.sam.data(
 save(dat, file = "data/data.RData")
 ```
 
-And this concludes the data script. To test the script you can run `sourceTAF("data")`
+And this concludes the data script. To test the script you can run `source.taf("data")`
 
 ```{r, echo=3}
 cp(file.path(run_dir, "data.R"), file.path(tafdir))
 setwd(tafdir)
-sourceTAF("data")
+source.taf("data")
 setwd("..")
 ```
 your project should now look like this:
@@ -287,12 +287,12 @@ save(fit, file = "model/fit.RData")
 save(retro_fit, file = "model/retro_fit.RData")
 ```
 
-And this concludes the model script. To test the script you can run `sourceTAF("model")`
+And this concludes the model script. To test the script you can run `source.taf("model")`
 
 ```{r, echo=3, include = FALSE}
 cp(file.path(run_dir, "model.R"), file.path(tafdir))
 setwd(tafdir)
-sourceTAF("model")
+source.taf("model")
 setwd("..")
 ```
 your project should now look like this:
@@ -354,12 +354,12 @@ write.taf(
 )
 ```
 
-This concludes the ouput script. To test the script you can run `sourceTAF("output")`
+This concludes the ouput script. To test the script you can run `source.taf("output")`
 
 ```{r, echo=3}
 cp(file.path(run_dir, "output.R"), file.path(tafdir))
 setwd(tafdir)
-sourceTAF("output")
+source.taf("output")
 setwd("..")
 ```
 your project should now look like this:
@@ -389,9 +389,9 @@ library(icesTAF)
 
 mkdir("report")
 
-sourceTAF("report_plots.R")
-sourceTAF("report_tables.R")
-sourceTAF("report_doc.R")
+source.taf("report_plots.R")
+source.taf("report_tables.R")
+source.taf("report_doc.R")
 ```
 
 The contents of these scripts are very much incomplete and are here just to serve as an example. A
@@ -437,7 +437,7 @@ plot(retro_fit)
 dev.off()
 ```
 
-and this can be run and tested using `sourceTAF("report_plots")`, or simply `source("report_plots.R")`
+and this can be run and tested using `source.taf("report_plots")`, or simply `source("report_plots.R")`
 
 A simple `report_tables.R` script is
 
@@ -549,11 +549,11 @@ cp(file.path(run_dir, "utilities.R"), file.path(tafdir))
 printDir(tafdir)
 ```
 
-Once all this code is in place the whole report section can be run `sourceTAF("report")`
+Once all this code is in place the whole report section can be run `source.taf("report")`
 
 ```{r, echo=2}
 setwd(tafdir)
-sourceTAF("report")
+source.taf("report")
 setwd("..")
 ```
 your completed project should now look like this:
@@ -572,5 +572,5 @@ The final check that everything is working from start to finish is to run:
 # re run boot, downloading all data again
 taf.boot(taf = TRUE)
 # clean all folders and rerun from scratch
-sourceAll()
+source.all()
 ```
